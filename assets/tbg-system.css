@@ -1,0 +1,385 @@
+/* =====================================================================
+   The Buckler Group — Swiss Institutional Edition: shared system layer
+   ---------------------------------------------------------------------
+   Canonical source: the approved homepage (index.html). The homepage does
+   NOT load this file; it keeps its own approved styles.
+   This file is loaded last on every other in-scope public page. It only
+   acts on pages that opt in with <html class="tbg-sys" data-tbg="…">.
+   - Section 1: tokens (typography scale, palette, rhythm)
+   - Section 2: low-specificity base rules (:where) that defer to page
+     components wherever the page styles them by class
+   - Section 3: template mappings, scoped by data-tbg, that map each page
+     family's own classes onto the shared tokens
+   Palette is unchanged: navy #07111f, ivory #f7f3ea, gold #b7904b.
+   ===================================================================== */
+
+/* 1. Tokens ----------------------------------------------------------- */
+:root{
+  --tbg-navy:#07111f;
+  --tbg-navy-band:#102135;
+  --tbg-ivory:#f7f3ea;
+  --tbg-gold:#b7904b;
+  --tbg-gold-text:#80591f;           /* gold for text on ivory/white (AA) */
+  --tbg-gold-light:#d2b27a;          /* gold for text on navy (AA) */
+  --tbg-heading:#07111f;
+  --tbg-body:#43515b;
+  --tbg-hair:rgba(7,17,31,.14);
+  --tbg-hair-dark:rgba(183,144,75,.28);
+  --tbg-sans:Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --tbg-serif:'Cormorant Garamond',Georgia,serif;
+  /* Fluid type scale */
+  --tbg-fs-hero:clamp(40px,4.4vw + 20px,100px);       /* display hero 40–100 */
+  --tbg-fs-hero-long:clamp(40px,3vw + 22px,76px);     /* long editorial titles */
+  --tbg-fs-section:clamp(36px,3vw + 18px,72px);       /* section headings 36–72 */
+  --tbg-fs-section-md:clamp(36px,1.4vw + 24px,52px);  /* in-article / panel sections */
+  --tbg-fs-sub:clamp(24px,.9vw + 18px,36px);          /* subheadings 24–36 */
+  --tbg-fs-sub-sm:clamp(24px,.4vw + 21px,28px);       /* compact subheadings */
+  --tbg-fs-body:clamp(16px,.2vw + 15.3px,18px);       /* body 16–18 */
+  --tbg-fs-lead:clamp(17px,.3vw + 15.8px,19px);
+  --tbg-fs-card:16px;
+  --tbg-fs-note:14px;
+  --tbg-fs-label:13px;                                /* minor labels 12–14 */
+  --tbg-fs-micro:12px;
+  --tbg-lh-body:1.72;
+  --tbg-lh-heading:1.06;
+  --tbg-measure:68ch;
+  --tbg-section-y:clamp(64px,8vw,120px);
+  --tbg-gutter:clamp(16px,4vw,48px);
+  --tbg-crest:48px;
+}
+
+/* 2. Base ------------------------------------------------------------- */
+.tbg-sys{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tbg-sys body{font-family:var(--tbg-sans);min-width:320px;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.tbg-sys :where(h1,h2,h3,h4,h5,h6){font-family:var(--tbg-serif);font-weight:500;text-wrap:balance}
+.tbg-sys :where(p,li,dd,blockquote,figcaption){overflow-wrap:break-word;text-wrap:pretty}
+.tbg-sys :where(input,select,textarea,button){font-family:var(--tbg-sans)}
+.tbg-sys :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]):not([type=range]),select){font-size:16px;min-height:48px;border-radius:0}
+.tbg-sys :where(textarea){font-size:16px;line-height:1.6;border-radius:0}
+.tbg-sys :where(input[type=checkbox],input[type=radio]){accent-color:var(--tbg-navy)}
+.tbg-sys :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--tbg-gold);outline-offset:3px}
+.tbg-sys ::selection{background:rgba(183,144,75,.32)}
+@media (prefers-reduced-motion:reduce){.tbg-sys{scroll-behavior:auto}}
+
+/* Shared component recipes (applied through the template mappings) */
+/* label  : Manrope 13px / 600 / .01em, sentence case
+   button : Manrope 14px / 600 / .01em, 48px minimum target, square
+   brand  : Cormorant 24px wordmark + 48px crest, Manrope 13px nav */
+
+/* 3. Template mappings ----------------------------------------------- */
+
+/* ---- 3.1 Research papers (Caribbean Renaissance™ Insights series) ---- */
+.tbg-sys[data-tbg="paper"] .topbar{padding-block:12px}
+.tbg-sys[data-tbg="paper"] .brand{font-size:24px;font-weight:500;letter-spacing:0}
+.tbg-sys[data-tbg="paper"] .brand-crest{width:var(--tbg-crest);height:var(--tbg-crest)}
+.tbg-sys[data-tbg="paper"] .nav{font-size:13px;font-weight:500;letter-spacing:.01em}
+.tbg-sys[data-tbg="paper"] .masthead .headline{font-size:var(--tbg-fs-hero-long);font-weight:500;line-height:1.02;letter-spacing:-.03em;max-width:900px}
+.tbg-sys[data-tbg="paper"] .masthead .deck{font-family:var(--tbg-serif);font-size:var(--tbg-fs-sub-sm);line-height:1.3;max-width:760px}
+.tbg-sys[data-tbg="paper"] :is(.crumb,.masthead-publication,.series-kicker,.paper-type,.issue-line,.toc-title,.related-title,.section-label,.footer-card span,.byline strong,.article-meta strong,.note-box strong){font-family:var(--tbg-sans);font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em;line-height:1.4}
+.tbg-sys[data-tbg="paper"] .masthead-wordmark{font-size:22px}
+.tbg-sys[data-tbg="paper"] :is(.byline span,.article-meta span){font-size:var(--tbg-fs-note);line-height:1.6}
+.tbg-sys[data-tbg="paper"] .toc{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="paper"] .article-body p{font-family:var(--tbg-sans);font-size:var(--tbg-fs-body);line-height:1.75;max-width:var(--tbg-measure)}
+.tbg-sys[data-tbg="paper"] .article-body .lead{font-size:var(--tbg-fs-lead);line-height:1.72;font-weight:500}
+.tbg-sys[data-tbg="paper"] .article-body h2{font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.tbg-sys[data-tbg="paper"] .article-body .short-line{font-size:var(--tbg-fs-note);font-weight:600;letter-spacing:.01em;line-height:1.55}
+.tbg-sys[data-tbg="paper"] .pullquote{font-size:var(--tbg-fs-sub);line-height:1.18;background:none;padding:6px 0 6px 26px;border-left-width:2px}
+.tbg-sys[data-tbg="paper"] .principle-line{font-size:var(--tbg-fs-sub-sm);line-height:1.35}
+.tbg-sys[data-tbg="paper"] .note-box{background:transparent;border:0;border-left:2px solid var(--gold);padding:4px 0 4px 24px}
+.tbg-sys[data-tbg="paper"] .note-box p{font-size:var(--tbg-fs-card);line-height:1.72}
+.tbg-sys[data-tbg="paper"] .article-footer{gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="paper"] .footer-card{border:0;border-top:1px solid var(--rule);background:transparent;padding:20px 0 0}
+.tbg-sys[data-tbg="paper"] .footer-card strong{font-size:var(--tbg-fs-sub-sm);font-weight:500;line-height:1.12}
+.tbg-sys[data-tbg="paper"] .site-footer{font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="paper"] .site-footer .motto{font-weight:600}
+.tbg-sys[data-tbg="paper"] .article-shell{column-gap:clamp(32px,5vw,64px)}
+
+/* ---- 3.2 Executive Intelligence Reports™ 001–003 ---- */
+.tbg-sys[data-tbg="report"] .topbar{gap:20px}
+.tbg-sys[data-tbg="report"] .brand img{height:var(--tbg-crest)}
+.tbg-sys[data-tbg="report"] .wordmark{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="report"] .nav{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="report"] .hero h1{font-size:var(--tbg-fs-hero-long);font-weight:500;line-height:1.02;letter-spacing:-.03em}
+.tbg-sys[data-tbg="report"] .subtitle{font-size:var(--tbg-fs-sub);font-weight:400;line-height:1.25}
+.tbg-sys[data-tbg="report"] :is(.breadcrumb,.kicker,.section-kicker,.meta,.signal-label,.related-label,.related-arrow,.edge-no,.step span,.matrix th){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="report"] .breadcrumb{color:rgba(255,255,255,.72)}
+.tbg-sys[data-tbg="report"] .meta{color:rgba(255,255,255,.78)}
+.tbg-sys[data-tbg="report"] .intel-strip p{font-size:var(--tbg-fs-sub-sm);line-height:1.42}
+.tbg-sys[data-tbg="report"] .shell{padding-inline:var(--tbg-gutter)}
+.tbg-sys[data-tbg="report"] .article{max-width:760px}
+.tbg-sys[data-tbg="report"] .lead{font-family:var(--tbg-sans);font-size:var(--tbg-fs-lead);font-weight:500;line-height:1.72}
+.tbg-sys[data-tbg="report"] .section h2{font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.1}
+.tbg-sys[data-tbg="report"] .section p{font-size:var(--tbg-fs-body);line-height:1.75}
+.tbg-sys[data-tbg="report"] .signal{background:transparent;border:0;border-left:2px solid var(--gold);padding:4px 0 4px 24px}
+.tbg-sys[data-tbg="report"] .signal strong{font-size:var(--tbg-fs-sub-sm);font-weight:500;line-height:1.25}
+.tbg-sys[data-tbg="report"] .quote{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.3;padding:28px 0}
+.tbg-sys[data-tbg="report"] .edge{margin-inline:0;padding:clamp(40px,5vw,64px) clamp(20px,4vw,56px)}
+.tbg-sys[data-tbg="report"] .edge h2{font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.08}
+.tbg-sys[data-tbg="report"] .edge-grid{background:transparent;gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="report"] .edge-item{background:transparent;padding:20px 0 0;border-top:1px solid var(--tbg-hair-dark)}
+.tbg-sys[data-tbg="report"] .edge-item h3{font-size:var(--tbg-fs-sub-sm);font-weight:500;line-height:1.18}
+.tbg-sys[data-tbg="report"] .edge-item p{font-size:var(--tbg-fs-card);line-height:1.7;color:rgba(255,255,255,.78)}
+.tbg-sys[data-tbg="report"] .matrix{font-size:var(--tbg-fs-note);line-height:1.6}
+.tbg-sys[data-tbg="report"] .execution{background:transparent;border:0;border-top:1px solid var(--soft-line);padding:clamp(32px,4vw,48px) 0 0}
+.tbg-sys[data-tbg="report"] .execution h2{font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.1}
+.tbg-sys[data-tbg="report"] .steps{background:transparent;gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="report"] .step{background:transparent;padding:20px 0 0;border-top:1px solid var(--soft-line)}
+.tbg-sys[data-tbg="report"] .step h3{font-size:var(--tbg-fs-sub-sm);font-weight:500;line-height:1.18}
+.tbg-sys[data-tbg="report"] .step p{font-size:var(--tbg-fs-card);line-height:1.7}
+.tbg-sys[data-tbg="report"] .related-title,.tbg-sys[data-tbg="report"] .related a{font-size:var(--tbg-fs-sub-sm);font-weight:500}
+.tbg-sys[data-tbg="report"] .related-desc{font-size:15px;line-height:1.65}
+.tbg-sys[data-tbg="report"] .related-arrow{font-family:var(--tbg-sans)}
+.tbg-sys[data-tbg="report"] .disclaimer{font-size:var(--tbg-fs-label);line-height:1.65}
+.tbg-sys[data-tbg="report"] .footer strong{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="report"] .footer{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="report"] .motto{font-size:20px}
+
+/* ---- 3.3 Classic navy form family (Executive Debrief, Closed Session
+        consideration, application thank-you pages) ---- */
+.tbg-sys[data-tbg="form-classic"] :is(.brand-title,.headline,.signature,.motto,.notice,.panel-title,.opp-title,.form-title,.framework-title,.focus-title){font-family:var(--tbg-serif)}
+.tbg-sys[data-tbg="form-classic"] .brand-title{font-size:24px;font-weight:500;letter-spacing:0;line-height:1.1}
+.tbg-sys[data-tbg="form-classic"] .brand-logo{width:64px}
+.tbg-sys[data-tbg="form-classic"] .logo{max-width:64px}
+.tbg-sys[data-tbg="form-classic"] :is(.brand-subtitle,.nav a,.eyebrow,.status,.section-label,.focus-kicker,.focus-number,.contact-kicker,.form-kicker,.framework-kicker,.framework-number,.access-marker,.status-pill,.step-num,.opp-kicker,.opp-number,.statement h3,.principle h3,.next-step h2,.distinction strong){font-family:var(--tbg-sans);font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em;line-height:1.45}
+.tbg-sys[data-tbg="form-classic"] .nav a{font-weight:500}
+.tbg-sys[data-tbg="form-classic"] :is(.headline,section > h1){font-size:clamp(40px,2.2vw + 20px,64px);font-weight:500;line-height:1.05;letter-spacing:-.02em}
+.tbg-sys[data-tbg="form-classic"] :is(.lead,.focus-copy,.framework-copy,.opp-copy,.executive-contact-copy p){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="form-classic"] :is(.statement p,.principle p,.distinction p,.focus-item p,.framework-item p,.opp-card p,.step p,.next-step p,.criteria ul){font-size:var(--tbg-fs-card);line-height:1.7}
+.tbg-sys[data-tbg="form-classic"] :is(.notice,.signature){font-size:var(--tbg-fs-sub-sm);line-height:1.35}
+.tbg-sys[data-tbg="form-classic"] .criteria h3{font-family:var(--tbg-serif);font-size:var(--tbg-fs-sub-sm);font-weight:500;letter-spacing:0}
+.tbg-sys[data-tbg="form-classic"] :is(.form-title,.panel-title){font-size:var(--tbg-fs-sub);font-weight:500;letter-spacing:0;line-height:1.15}
+.tbg-sys[data-tbg="form-classic"] .form-subtitle{font-size:var(--tbg-fs-card);line-height:1.65}
+.tbg-sys[data-tbg="form-classic"] :is(.focus-title,.framework-title,.opp-title,.executive-contact-heading h2){font-size:var(--tbg-fs-section-md);font-weight:500;letter-spacing:-.015em;line-height:1.08}
+.tbg-sys[data-tbg="form-classic"] :is(.focus-item h3,.framework-item h3,.opp-card h3,.step h3){font-size:var(--tbg-fs-sub-sm);font-weight:500;letter-spacing:0;line-height:1.18}
+.tbg-sys[data-tbg="form-classic"] :is(.focus-grid,.framework-grid,.opp-grid){background:transparent;border:0;gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="form-classic"] :is(.focus-item,.framework-item,.opp-card){background:transparent;border-top:1px solid var(--line);padding:22px 0 0;min-height:0}
+.tbg-sys[data-tbg="form-classic"] label{font-size:var(--tbg-fs-note);line-height:1.4}
+.tbg-sys[data-tbg="form-classic"] :is(.check,.confirm,.choice-card){font-size:15px;line-height:1.5}
+.tbg-sys[data-tbg="form-classic"] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select){font-size:16px;min-height:48px;border-radius:0}
+.tbg-sys[data-tbg="form-classic"] textarea{font-size:16px;border-radius:0}
+.tbg-sys[data-tbg="form-classic"] :is(.question-note,.selection-status,.identity-note,.secure,.contact-note,.admin-note,.copyright){font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="form-classic"] .form-status{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="form-classic"] :is(.submit,.btn,.button){font-family:var(--tbg-sans);font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;border-radius:0}
+.tbg-sys[data-tbg="form-classic"] .executive-contact-copy a{font-size:15px}
+.tbg-sys[data-tbg="form-classic"] .footer h3{font-size:24px;font-weight:500;letter-spacing:0}
+.tbg-sys[data-tbg="form-classic"] .footer p{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="form-classic"] .motto{font-size:var(--tbg-fs-sub-sm);letter-spacing:0}
+
+/* ---- 3.4 Participation application ---- */
+.tbg-sys[data-tbg="participation"] .brand-title{font-family:var(--tbg-serif);font-size:24px;font-weight:500;letter-spacing:0}
+.tbg-sys[data-tbg="participation"] :is(.brand-subtitle,.session span,.eyebrow,.meta-label,.optional,.strategic-partner-label){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="participation"] .session strong{font-family:var(--tbg-serif);font-size:20px;font-weight:500}
+.tbg-sys[data-tbg="participation"] h1{font-size:clamp(40px,2.2vw + 22px,64px);font-weight:500;line-height:1.05}
+.tbg-sys[data-tbg="participation"] .lede{font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="participation"] .meta-value{font-family:var(--tbg-serif);font-size:20px}
+.tbg-sys[data-tbg="participation"] .section-number{font-family:var(--tbg-serif);font-size:20px}
+.tbg-sys[data-tbg="participation"] .section-title{font-size:var(--tbg-fs-sub-sm);font-weight:500;line-height:1.2}
+.tbg-sys[data-tbg="participation"] :is(label,.group-label){font-size:var(--tbg-fs-note);font-weight:600}
+.tbg-sys[data-tbg="participation"] .choice{font-size:15px}
+.tbg-sys[data-tbg="participation"] :is(input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea){font-size:16px}
+.tbg-sys[data-tbg="participation"] :is(.terms-disclosure summary,.confirmation){font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="participation"] .terms-text{font-size:var(--tbg-fs-note);line-height:1.65}
+.tbg-sys[data-tbg="participation"] .terms-text .terms-title{font-family:var(--tbg-serif);font-size:22px}
+.tbg-sys[data-tbg="participation"] :is(.submit,.post-session-tab){font-size:14px;font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="participation"] :is(.privacy,.terms-error){font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="participation"] .footer-inner{font-size:var(--tbg-fs-label);letter-spacing:.01em}
+.tbg-sys[data-tbg="participation"] .preview-note{font-size:var(--tbg-fs-label);letter-spacing:.01em}
+
+/* ---- 3.5 Caribbean Renaissance™ framework ---- */
+.tbg-sys[data-tbg="framework"] .topbar .wordmark,.tbg-sys[data-tbg="framework"] .brand .wordmark{font-size:24px!important;font-weight:500!important}
+.tbg-sys[data-tbg="framework"] nav{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="framework"] .hero h1{font-size:var(--tbg-fs-hero)!important;line-height:1}
+.tbg-sys[data-tbg="framework"] .hero-subtitle{font-size:var(--tbg-fs-lead)!important;line-height:1.72}
+.tbg-sys[data-tbg="framework"] :is(.eyebrow,.label,.pillar-num,.index-card .tag,.jurisdiction-card span,.architecture-row span,.crf-enhanced-kicker,.diaspora-line span,.crf-enhanced-grid article span){font-size:var(--tbg-fs-label)!important;font-weight:600!important;letter-spacing:.01em!important}
+.tbg-sys[data-tbg="framework"] :is(.section-head h2,.diaspora-grid h2,.crf-enhanced h2){font-size:var(--tbg-fs-section)!important;line-height:1.05}
+.tbg-sys[data-tbg="framework"] .cta-band h2{font-size:var(--tbg-fs-section-md)!important}
+.tbg-sys[data-tbg="framework"] .mandate-statement{font-size:clamp(30px,2.6vw + 16px,56px)!important;line-height:1.15}
+.tbg-sys[data-tbg="framework"] :is(.section-head p,.diaspora-copy,.crf-enhanced-intro){font-size:var(--tbg-fs-body)!important;line-height:1.75!important}
+.tbg-sys[data-tbg="framework"] :is(.pillar-row p,.index-card p,.jurisdiction-card p,.architecture-row p,.crf-enhanced-grid p){font-size:var(--tbg-fs-card)!important;line-height:1.7!important}
+.tbg-sys[data-tbg="framework"] :is(.pillar-row h3,.index-card h3,.architecture-row h3,.crf-enhanced-grid h3){font-size:var(--tbg-fs-sub)!important;line-height:1.12}
+.tbg-sys[data-tbg="framework"] :is(.jurisdiction-card strong,.diaspora-line strong){font-size:var(--tbg-fs-sub)!important}
+.tbg-sys[data-tbg="framework"] .crf-enhanced-signature{font-size:var(--tbg-fs-sub)}
+.tbg-sys[data-tbg="framework"] .btn{font-size:14px!important;font-weight:600!important;letter-spacing:.01em;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.tbg-sys[data-tbg="framework"] :is(.index-grid,.crf-enhanced-grid){background:transparent;border:0;gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="framework"] :is(.index-card,.crf-enhanced-grid article){background:transparent;border-top:1px solid var(--tbg-hair);padding-inline:0}
+.tbg-sys[data-tbg="framework"] footer{font-size:var(--tbg-fs-note)}
+
+/* ---- 3.6 EXODUS™ charter membership ---- */
+.tbg-sys[data-tbg="charter"] .brand-name{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="charter"] .brand-logo{height:56px}
+.tbg-sys[data-tbg="charter"] :is(.nav-return,.eyebrow,.hero-side strong,.anchor-price span,.process-step span,.tier-label,.tier-price span,.tier-note,.cohort-panel strong,.review-list strong,.tier-choice strong){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="charter"] h1{font-size:var(--tbg-fs-hero);font-weight:500;line-height:1.02;letter-spacing:-.035em}
+.tbg-sys[data-tbg="charter"] :is(.section-head h2,.anchor-card h2){font-size:var(--tbg-fs-section);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.tbg-sys[data-tbg="charter"] :is(.form-card h2){font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.08}
+.tbg-sys[data-tbg="charter"] :is(.tier-card h3,.tier-card.explorer h3,.review-card h3){font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.12}
+.tbg-sys[data-tbg="charter"] .benefit-card h3{font-family:var(--tbg-serif);font-size:var(--tbg-fs-sub-sm);font-weight:500;letter-spacing:0;line-height:1.15}
+.tbg-sys[data-tbg="charter"] :is(.anchor-price,.tier-price){font-weight:500}
+.tbg-sys[data-tbg="charter"] :is(.hero-copy,.section-head p,.anchor-copy p){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="charter"] :is(.hero-side p,.cohort-panel p,.review-card p,.tier-card p,.tier-card li,.benefit-card ul,.process-step p,.form-card .form-intro){font-size:var(--tbg-fs-card);line-height:1.68}
+.tbg-sys[data-tbg="charter"] .process-step strong{font-size:var(--tbg-fs-card);font-weight:600}
+.tbg-sys[data-tbg="charter"] :is(.review-list div,.check-item,.pathway-select-heading p){font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="charter"] .pathway-select-heading label{font-size:var(--tbg-fs-sub-sm);font-weight:500}
+.tbg-sys[data-tbg="charter"] label{font-size:var(--tbg-fs-note);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="charter"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+.tbg-sys[data-tbg="charter"] .disclaimer{font-size:var(--tbg-fs-label)}
+.tbg-sys[data-tbg="charter"] :is(.btn,form button){font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;border-radius:0}
+.tbg-sys[data-tbg="charter"] :is(.benefit-grid){background:transparent;border:0;gap:clamp(24px,3vw,40px)}
+.tbg-sys[data-tbg="charter"] .benefit-card{background:transparent;padding:22px 0 0;border-top:1px solid var(--soft-line);min-height:0}
+
+/* ---- 3.7 Executive Closed Session™ access, checkout success/cancel ---- */
+.tbg-sys[data-tbg="closed-session"] .brand-name{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="closed-session"] nav{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="closed-session"] :is(.eyebrow,.nav-return,.metric-grid span,.journey-strip span,.agenda span,.benefit-grid span,.selection-panel span,label,.footer-column h4){font-family:var(--tbg-sans);font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="closed-session"] h1{font-size:var(--tbg-fs-hero);font-weight:500;line-height:1.02}
+.tbg-sys[data-tbg="closed-session"] .section-head h2{font-size:var(--tbg-fs-section);font-weight:500;line-height:1.05}
+.tbg-sys[data-tbg="closed-session"] :is(.access-form h2,.access-summary h2){font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.06}
+.tbg-sys[data-tbg="closed-session"] .hero-side h2{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.1}
+.tbg-sys[data-tbg="closed-session"] :is(.benefit-grid h3){font-size:var(--tbg-fs-sub-sm);font-weight:500}
+.tbg-sys[data-tbg="closed-session"] .footer-brand h3{font-size:var(--tbg-fs-sub-sm);font-weight:500}
+.tbg-sys[data-tbg="closed-session"] :is(.metric-grid strong,.price,.selection-panel strong){font-weight:500}
+.tbg-sys[data-tbg="closed-session"] :is(.hero-copy,.section-head p){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="closed-session"] :is(.hero-side p,.journey-strip p,.agenda p,.benefit-grid p,.access-summary ul){font-size:var(--tbg-fs-card);line-height:1.65}
+.tbg-sys[data-tbg="closed-session"] :is(.journey-strip strong,.agenda strong){font-size:var(--tbg-fs-card)}
+.tbg-sys[data-tbg="closed-session"] :is(.legal-note,.footer-column a,.footer-column span,.footer-bottom){font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="closed-session"] :is(.btn,.checkout-btn){font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;border-radius:0}
+.tbg-sys[data-tbg="closed-session"] select{font-size:16px}
+
+/* ---- 3.8 Executive engagement assessment + thank-you ---- */
+.tbg-sys[data-tbg="engagement"] .brand-name{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="engagement"] :is(.header-meta,.kicker,.hero-side strong,.context-label,.context-index div,.confidential,.section-no,.legend,.review-panel .eyebrow,.footer-inner){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="engagement"] h1{font-size:var(--tbg-fs-hero-long);font-weight:500;line-height:1.02;letter-spacing:-.03em}
+.tbg-sys[data-tbg="engagement"] :is(.hero-copy,.lead){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="engagement"] :is(.hero-side p,.context-panel p,.review-panel p,.form-header p){font-size:15px;line-height:1.68}
+.tbg-sys[data-tbg="engagement"] .context-panel h2{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.08}
+.tbg-sys[data-tbg="engagement"] .form-header h2{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.08}
+.tbg-sys[data-tbg="engagement"] .section-heading h3{font-family:var(--tbg-serif);font-size:var(--tbg-fs-sub-sm);font-weight:500;letter-spacing:0;line-height:1.15}
+.tbg-sys[data-tbg="engagement"] label{font-size:var(--tbg-fs-note);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="engagement"] .option{font-size:15px;line-height:1.5}
+.tbg-sys[data-tbg="engagement"] .help{font-size:var(--tbg-fs-label)}
+.tbg-sys[data-tbg="engagement"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+.tbg-sys[data-tbg="engagement"] .submit-band p{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="engagement"] :is(.submit-btn,.btn){font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;border-radius:0}
+
+/* ---- 3.9 Grenada post-session survey + confirmation ---- */
+.tbg-sys[data-tbg="grenada"] .brand-copy strong{font-family:var(--tbg-serif);font-size:22px;font-weight:500;letter-spacing:0}
+.tbg-sys[data-tbg="grenada"] :is(.brand-copy span,.session-meta span,.session span,.eyebrow,.trust-item b,.progress-head span,.section-label,.submit-kicker,.review b){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="grenada"] :is(.trust-item span,.progress-head span:last-child){font-weight:400}
+.tbg-sys[data-tbg="grenada"] :is(.session-meta strong,.session strong){font-size:20px}
+.tbg-sys[data-tbg="grenada"] h1{font-size:clamp(40px,3vw + 22px,80px);font-weight:500;line-height:1.02}
+.tbg-sys[data-tbg="grenada"] :is(.hero p,.lead){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="grenada"] .section h2{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.1}
+.tbg-sys[data-tbg="grenada"] .submit-copy h3{font-size:var(--tbg-fs-sub);font-weight:500}
+.tbg-sys[data-tbg="grenada"] :is(.intro,.submit-copy p,.review p,.pathway,.note,.success){font-size:15px;line-height:1.65}
+.tbg-sys[data-tbg="grenada"] :is(label,.field-label){font-size:var(--tbg-fs-note);font-weight:600}
+.tbg-sys[data-tbg="grenada"] :is(.choice,.rating label){font-size:15px}
+.tbg-sys[data-tbg="grenada"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+.tbg-sys[data-tbg="grenada"] :is(.consent,.privacy,footer,.footer){font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="grenada"] :is(button,.btn){font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px}
+
+/* ---- 3.10 Strategic inquiry + inquiry received ---- */
+.tbg-sys[data-tbg="inquiry"] .wordmark{font-size:24px;font-weight:500}
+.tbg-sys[data-tbg="inquiry"] .brand-crest{height:var(--tbg-crest)}
+.tbg-sys[data-tbg="inquiry"] nav{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="inquiry"] :is(.eyebrow,.context-list li,label){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="inquiry"] label{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="inquiry"] .context-list li{font-size:var(--tbg-fs-note)}
+.tbg-sys[data-tbg="inquiry"] h1{font-size:var(--tbg-fs-hero);font-weight:500;line-height:1.02;letter-spacing:-.035em}
+.tbg-sys[data-tbg="inquiry"] .context h2{font-size:var(--tbg-fs-section-md);font-weight:500;line-height:1.06}
+.tbg-sys[data-tbg="inquiry"] .form-card h2{font-size:var(--tbg-fs-sub);font-weight:500;line-height:1.08}
+.tbg-sys[data-tbg="inquiry"] :is(.hero p,.panel p){font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="inquiry"] .context p{font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="inquiry"] .context .context-note{font-size:15px;line-height:1.7}
+.tbg-sys[data-tbg="inquiry"] .form-intro{font-size:var(--tbg-fs-card);line-height:1.65}
+.tbg-sys[data-tbg="inquiry"] :is(input,select,textarea){font-size:16px}
+.tbg-sys[data-tbg="inquiry"] :is(.privacy,.direct-contact){font-size:var(--tbg-fs-label);line-height:1.6}
+.tbg-sys[data-tbg="inquiry"] .submit-btn,.tbg-sys[data-tbg="inquiry"] .panel a{font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;border-radius:0}
+.tbg-sys[data-tbg="inquiry"] footer{font-size:var(--tbg-fs-label)}
+
+/* ---- 3.11 Research & Intelligence Center ---- */
+.tbg-sys[data-tbg="research-center"] .brand{font-size:24px}
+.tbg-sys[data-tbg="research-center"] .brand img{width:var(--tbg-crest);height:var(--tbg-crest)}
+.tbg-sys[data-tbg="research-center"] .navlinks{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="research-center"] :is(.eyebrow,.tag,.photo-topline,.jurisdiction-photo .photo-label .tag,.footer .footer-tagline){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="research-center"] h1{font-size:var(--tbg-fs-hero);line-height:1.04}
+.tbg-sys[data-tbg="research-center"] h2{font-size:var(--tbg-fs-section);line-height:1.06}
+.tbg-sys[data-tbg="research-center"] .item h3{font-size:var(--tbg-fs-sub)}
+.tbg-sys[data-tbg="research-center"] .jurisdiction-photo h3{font-size:clamp(38px,2.4vw + 20px,52px)}
+.tbg-sys[data-tbg="research-center"] .jurisdiction-copy .thesis{font-size:var(--tbg-fs-sub-sm)}
+.tbg-sys[data-tbg="research-center"] .hero p{font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="research-center"] .intro,.tbg-sys[data-tbg="research-center"] .section > .wrap > p{font-size:var(--tbg-fs-body);line-height:1.72}
+.tbg-sys[data-tbg="research-center"] :is(.item p,.jurisdiction-copy p){font-size:var(--tbg-fs-card);line-height:1.7}
+.tbg-sys[data-tbg="research-center"] .jurisdiction-copy .focus{font-size:var(--tbg-fs-note);letter-spacing:0}
+.tbg-sys[data-tbg="research-center"] :is(.read,.jurisdiction-copy .read){font-size:14px;font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="research-center"] .btn{font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.3;min-height:48px;display:inline-flex;align-items:center}
+.tbg-sys[data-tbg="research-center"] .footer{font-size:var(--tbg-fs-label)}
+
+/* ---- 3.12 Leadership as Infrastructure™ ---- */
+.tbg-sys[data-tbg="leadership"] .brand{font-size:24px}
+.tbg-sys[data-tbg="leadership"] .brand img{width:var(--tbg-crest);height:var(--tbg-crest)}
+.tbg-sys[data-tbg="leadership"] .top nav{font-size:13px;font-weight:500}
+.tbg-sys[data-tbg="leadership"] :is(.eyebrow,.meta,.rail,.number){font-size:var(--tbg-fs-label);font-weight:600;letter-spacing:.01em}
+.tbg-sys[data-tbg="leadership"] .rail{font-size:var(--tbg-fs-note);font-weight:500}
+.tbg-sys[data-tbg="leadership"] .hero h1{font-size:var(--tbg-fs-hero);line-height:.98}
+.tbg-sys[data-tbg="leadership"] .hero .deck{font-size:var(--tbg-fs-sub);line-height:1.35}
+.tbg-sys[data-tbg="leadership"] .body h2{font-size:var(--tbg-fs-section-md);line-height:1.08}
+.tbg-sys[data-tbg="leadership"] .body .lead{font-size:var(--tbg-fs-sub-sm);line-height:1.45}
+.tbg-sys[data-tbg="leadership"] .body p{font-size:var(--tbg-fs-body);line-height:1.75;max-width:var(--tbg-measure)}
+.tbg-sys[data-tbg="leadership"] .principle h3{font-size:var(--tbg-fs-sub-sm)}
+.tbg-sys[data-tbg="leadership"] .pull{font-size:var(--tbg-fs-sub);line-height:1.2}
+.tbg-sys[data-tbg="leadership"] .footer{font-size:var(--tbg-fs-label)}
+
+/* ---- 3.13 Refinements ---- */
+.tbg-sys[data-tbg="charter"] .tier-choice small{font-size:var(--tbg-fs-label);line-height:1.5}
+.tbg-sys[data-tbg="form-classic"] .contact-note{font-size:var(--tbg-fs-label)!important}
+/* Option labels (checkbox / radio rows) read as body text, not field labels */
+.tbg-sys[data-tbg="engagement"] label.option,.tbg-sys[data-tbg="participation"] label:is(.choice,.confirmation),.tbg-sys[data-tbg="charter"] label.check-item,.tbg-sys[data-tbg="grenada"] label:is(.choice,.consent),.tbg-sys[data-tbg="form-classic"] label.choice-card{font-weight:400;letter-spacing:0}
+.tbg-sys[data-tbg="charter"] label.tier-choice{font-weight:inherit;letter-spacing:0}
+.tbg-sys[data-tbg="grenada"] .rating label{font-weight:500;letter-spacing:0}
+/* Comfortable native selection targets */
+.tbg-sys input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:0 0 auto}
+/* Contrast on open (unboxed) layouts: keep AA on the ivory page ground */
+.tbg-sys[data-tbg="report"] .step p{color:#4a5565}
+.tbg-sys[data-tbg="framework"] .crf-enhanced-grid article span{color:var(--tbg-gold-text)}
+/* Header wrap on the narrowest phones (320–420px): nav drops below the wordmark */
+@media (max-width:480px){
+  .tbg-sys[data-tbg="research-center"] .nav{flex-wrap:wrap;row-gap:10px;padding-block:14px}
+  .tbg-sys[data-tbg="research-center"] .navlinks{flex-wrap:wrap;gap:6px 18px;width:100%}
+  .tbg-sys[data-tbg="leadership"] .top{flex-wrap:wrap;row-gap:10px}
+  .tbg-sys[data-tbg="leadership"] .top nav{flex-wrap:wrap;gap:6px 18px;width:100%}
+  .tbg-sys[data-tbg="research-center"] .brand,.tbg-sys[data-tbg="leadership"] .brand{font-size:21px}
+}
+
+/* ---- 3.14 Contrast alignment (WCAG AA) using the homepage label tokens.
+        Gold on light grounds uses --tbg-gold-text; muted copy on navy is
+        lifted to the homepage's legible greys. Palette is unchanged. ---- */
+.tbg-sys[data-tbg="paper"] :is(.crumb,.masthead-publication,.series-kicker,.paper-type,.footer-card span,.note-box strong){color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="framework"] :is(.framework-section .section-head .eyebrow,.pillar-num,.crf-enhanced-kicker){color:var(--tbg-gold-text)!important}
+.tbg-sys[data-tbg="charter"] :is(.page-section:not(.pricing-band) .section-head .eyebrow,.tier-card.explorer .tier-label,.review-card .eyebrow){color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="closed-session"] :is(section.section .section-head .eyebrow,.agenda span,.access-form .eyebrow,.selection-panel strong){color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="closed-session"] section.section .section-head p{color:#4f5b6b}
+.tbg-sys[data-tbg="closed-session"] .metric-grid span{color:rgba(255,255,255,.72)}
+.tbg-sys[data-tbg="closed-session"] .hero-grid p{color:rgba(255,255,255,.82)}
+.tbg-sys[data-tbg="report"] .article .section-kicker{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="report"] .related-desc{color:#4f5b6b}
+.tbg-sys[data-tbg="report"] .disclaimer{color:#5d6470}
+.tbg-sys[data-tbg="engagement"] :is(.header-meta,.footer-inner span){color:rgba(255,255,255,.72)}
+.tbg-sys[data-tbg="engagement"] :is(.context-label,.context-index span,.section-no){color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="engagement"] .context-panel p{color:#4f5b6b}
+.tbg-sys[data-tbg="engagement"] .help{color:#5f6b7a}
+.tbg-sys[data-tbg="grenada"] :is(.trust-item span,.submit .privacy,.footer > div,.brand-copy span,.pathway,footer > div){color:rgba(255,255,255,.72)}
+.tbg-sys[data-tbg="grenada"] .section .section-label{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="grenada"] label .optional{color:#6b7280}
+.tbg-sys[data-tbg="research-center"] .read{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="leadership"] .principle .number{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="inquiry"] .context .eyebrow{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="inquiry"] .context p{color:#4f5b6b}
+.tbg-sys[data-tbg="form-classic"] :is(.focus-number,.framework-number,.opp-number){color:var(--tbg-gold-light)}
+.tbg-sys[data-tbg="framework"] :is(.mandate-section,.measurement-section,.jurisdiction-section,.architecture-section) .section-head .eyebrow{color:var(--tbg-gold-text)!important}
+.tbg-sys[data-tbg="closed-session"] .journey-strip span{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="research-center"] .section:not(.dark) .eyebrow{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="closed-session"] .benefit-grid span{color:var(--tbg-gold-text)}
+.tbg-sys[data-tbg="closed-session"] :is(.journey-strip p,.agenda p,.benefit-grid p){color:#4f5b6b}
+@media (max-width:480px){
+  .tbg-sys[data-tbg="closed-session"] .brand-name,.tbg-sys[data-tbg="charter"] .brand-name{font-size:20px;line-height:1.1}
+  .tbg-sys[data-tbg="closed-session"] .nav-return,.tbg-sys[data-tbg="charter"] .nav-return{padding:9px 12px;line-height:1.3}
+}

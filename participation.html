@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="participation">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,8 +19,8 @@
       --soft:#0a2035;
       --danger:#ffb5b5;
       --success:#9fdbc3;
-      --serif:Georgia,"Times New Roman",serif;
-      --sans:Arial,Helvetica,sans-serif;
+      --serif:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
+      --sans:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       --content:760px;
       color-scheme:dark;
     }
@@ -48,8 +48,8 @@
     }
     .preview-note strong{
       color:var(--gold);
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .site-header{background:var(--navy);color:#fff}
@@ -78,9 +78,9 @@
     .brand-subtitle{
       margin:7px 0 0;
       color:var(--gold);
-      font-size:11px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .session{text-align:right}
     .session strong{display:block;font:400 17px/1.25 var(--serif)}
@@ -88,9 +88,9 @@
       display:block;
       margin-top:5px;
       color:#aebbc7;
-      font-size:11px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .gold-rule{
       height:2px;
@@ -108,8 +108,8 @@
       color:var(--gold);
       font-size:12px;
       font-weight:700;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     h1{
       margin:0;
@@ -143,10 +143,10 @@
       display:block;
       margin-bottom:3px;
       color:#aebbc7;
-      font-size:10px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.13em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .meta-value{
       display:block;
@@ -175,9 +175,9 @@
     .optional{
       margin-left:7px;
       color:#aebbc7;
-      font:11px/1 var(--sans);
-      letter-spacing:.06em;
-      text-transform:uppercase;
+      font:13px/1 var(--sans);
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .form-grid{
       display:grid;
@@ -332,12 +332,12 @@
       cursor:pointer;
       font-size:12px;
       font-weight:700;
-      letter-spacing:.15em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       transition:background .16s,border-color .16s;
     }
     .submit:hover{filter:brightness(1.06);border-color:var(--gold)}
-    .post-session-tab{display:none;margin-top:12px;width:100%;padding:14px 18px;border:1px solid rgba(183,144,75,.7);background:#fffaf0;color:#6f531f;text-decoration:none;text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:.2s ease}
+    .post-session-tab{display:none;margin-top:12px;width:100%;padding:14px 18px;border:1px solid rgba(183,144,75,.7);background:#fffaf0;color:#6f531f;text-decoration:none;text-align:center;font-size:13px;font-weight:800;letter-spacing:.01em;text-transform:none;transition:.2s ease}
     .post-session-tab:hover{background:#f6eedc;border-color:var(--gold);color:#07111f}
     .post-session-tab.is-visible{display:block}
     .submit:focus-visible{outline:3px solid rgba(201,155,66,.42);outline-offset:3px}
@@ -366,10 +366,10 @@
       display:flex;
       justify-content:space-between;
       gap:24px;
-      font-size:11px;
+      font-size:12px;
       letter-spacing:.07em;
     }
-    .motto{color:var(--gold);text-transform:uppercase}
+    .motto{color:var(--gold);text-transform:none}
 
     /* Responsive application shell: desktop, tablet, and mobile. */
     html{-webkit-text-size-adjust:100%}
@@ -431,12 +431,12 @@
       .brand{gap:11px}
       .brand-logo{width:42px;height:63px}
       .brand-title{font-size:19px}
-      .brand-subtitle{display:block;font-size:9px;letter-spacing:.08em;line-height:1.35}
+      .brand-subtitle{display:block;font-size:12px;letter-spacing:.08em;line-height:1.35}
       .session{padding-left:53px;margin-top:-6px}
-      .session span{font-size:9px}
+      .session span{font-size:12px}
       main{width:min(100% - 24px,var(--content));padding:34px 0 48px}
       .page-heading{margin-bottom:24px}
-      .eyebrow{font-size:11px;letter-spacing:.13em}
+      .eyebrow{font-size:12px;letter-spacing:.13em}
       h1{font-size:clamp(31px,10vw,40px)}
       .lede{font-size:15px;line-height:1.55}
       .application{box-shadow:0 12px 34px rgba(0,0,0,.18)}
@@ -445,12 +445,12 @@
       .form-section{padding:26px 0}
       .section-head{grid-template-columns:26px minmax(0,1fr);gap:9px;margin-bottom:18px}
       .section-title{font-size:19px}
-      .optional{display:block;margin:5px 0 0;font-size:10px}
+      .optional{display:block;margin:5px 0 0;font-size:12px}
       label,.group-label{font-size:13px}
       .choice{font-size:13px}
       .terms-text{padding:16px;font-size:12.5px}
       .terms-text ol{padding-left:18px}
-      .privacy{font-size:11px;line-height:1.5}
+      .privacy{font-size:12px;line-height:1.5}
       .footer-inner{width:min(100% - 28px,1160px);padding:22px 0}
     }
 
@@ -466,11 +466,15 @@
     }
 /* Proposed CAIPA partner placement */
 .strategic-partner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 32px;padding:22px 28px;background:#f7f8f6;border-top:2px solid var(--gold);color:var(--navy)}
-.strategic-partner-label{margin:0;font:700 11px/1.5 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#59646b}
+.strategic-partner-label{margin:0;font:700 13px/1.5 var(--sans);letter-spacing:.01em;text-transform:none;color:#59646b}
 .strategic-partner-logo{display:block;width:260px;max-width:100%;height:auto;object-fit:contain}
 @media(max-width:680px){.strategic-partner{padding:22px 24px;gap:18px;flex-direction:column;align-items:flex-start}.strategic-partner-logo{width:240px}}
 @media(max-width:470px){.strategic-partner{margin-bottom:24px;padding:20px}.strategic-partner-logo{width:230px}}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
 </head>
 <body>
 

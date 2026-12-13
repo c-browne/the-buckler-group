@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="form-classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,7 +30,7 @@
         radial-gradient(circle at 82% 12%, rgba(201,162,74,.13), transparent 30%),
         linear-gradient(135deg,#061526 0%,#071b2e 52%,#04101e 100%);
       color:var(--white);
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
     }
@@ -82,8 +82,8 @@
       margin:0;
       font-size:24px;
       line-height:1.05;
-      letter-spacing:.13em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:400;
       white-space:nowrap;
     }
@@ -91,18 +91,18 @@
     .brand-subtitle{
       margin:8px 0 0;
       color:var(--gold);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
-      letter-spacing:.21em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .status{
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
       text-align:right;
       white-space:nowrap;
     }
@@ -118,10 +118,10 @@
     .eyebrow{
       margin:0 0 16px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:12px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     h1{
@@ -142,7 +142,7 @@
     .lead{
       margin:0 0 18px;
       color:var(--muted-2);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:15.5px;
       line-height:1.78;
       max-width:620px;
@@ -169,8 +169,8 @@
       font-size:18px;
       line-height:1.25;
       font-weight:400;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .steps{display:grid;gap:20px}
@@ -188,10 +188,10 @@
 
     .step-num{
       color:rgba(201,162,74,.82);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .step h3{
@@ -205,7 +205,7 @@
     .step p{
       margin:0;
       color:#d9e1e9;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13.5px;
       line-height:1.62;
     }
@@ -228,10 +228,10 @@
     .opp-kicker{
       margin:0 0 10px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .opp-title{
@@ -245,7 +245,7 @@
     .opp-copy{
       margin:0;
       color:var(--muted-2);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:14.5px;
       line-height:1.72;
     }
@@ -269,10 +269,10 @@
 
     .opp-number{
       color:rgba(201,162,74,.72);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:20px;
     }
 
@@ -288,7 +288,7 @@
     .opp-card p{
       margin:0;
       color:#d7dee6;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
       line-height:1.55;
     }
@@ -305,7 +305,7 @@
     .admin-note{
       margin:0;
       color:var(--muted);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:12.5px;
       line-height:1.65;
       max-width:560px;
@@ -326,10 +326,10 @@
       min-height:44px;
       padding:13px 18px;
       border-radius:2px;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:12px;
-      letter-spacing:.14em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:700;
       white-space:nowrap;
     }
@@ -353,13 +353,13 @@
       gap:22px;
       flex-wrap:wrap;
       color:#d8e0e8;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
     }
 
     .motto{
       color:var(--gold);
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:22px;
       line-height:1.18;
       font-weight:400;
@@ -403,6 +403,10 @@
       .btn{width:100%}
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
 </head>
 
 <body>

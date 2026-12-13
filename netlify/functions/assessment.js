@@ -127,6 +127,28 @@ function isJsonRequest(event) {
 /**
  * Parse JSON or standard form-encoded submissions.
  */
+/**
+ * Logging helpers. Server logs must not carry respondent personal data.
+ */
+function redactPersonalData(value) {
+  return String(value || "")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+    .replace(/"[^"]*"/g, '"[redacted]"')
+    .slice(0, 200);
+}
+
+function safeAirtableErrorType(result) {
+  const type =
+    typeof result?.error === "string"
+      ? result.error
+      : result?.error?.type;
+
+  return typeof type === "string" &&
+    /^[A-Z0-9_]+$/.test(type)
+    ? type
+    : "UNKNOWN";
+}
+
 function parseRequestBody(event) {
   if (!event.body) {
     return {};
@@ -202,6 +224,11 @@ function parseAirtableResponse(responseText) {
     };
   }
 }
+
+exports._test = {
+  redactPersonalData,
+  safeAirtableErrorType,
+};
 
 exports.handler = async function handler(event) {
   /**
@@ -453,8 +480,9 @@ exports.handler = async function handler(event) {
             airtableResponse.status,
           tableName:
             AIRTABLE_TABLE,
-          details:
-            airtableResult,
+          // Log only Airtable's error code: provider messages can echo submitted values.
+          errorType:
+            safeAirtableErrorType(airtableResult),
           submittedFields:
             Object.keys(airtableFields),
         }
@@ -483,7 +511,6 @@ exports.handler = async function handler(event) {
         tableName:
           AIRTABLE_TABLE,
         recordId,
-        emailAddress,
       }
     );
 
@@ -512,10 +539,10 @@ exports.handler = async function handler(event) {
     console.error(
       "Executive Debrief function error.",
       {
+        name:
+          error?.name,
         message:
-          error.message,
-        stack:
-          error.stack,
+          redactPersonalData(error?.message),
       }
     );
 

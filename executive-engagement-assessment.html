@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="engagement">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <title>Caribbean Investment Advisory | Executive Assessment | TBG</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
 
   <style>
     :root{
@@ -31,7 +31,7 @@
       margin:0;
       background:var(--paper);
       color:var(--ink);
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       line-height:1.55;
       -webkit-text-size-adjust:100%;
     }
@@ -70,7 +70,7 @@
     }
 
     .brand-name{
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:22px;
       font-weight:600;
       letter-spacing:.005em;
@@ -79,10 +79,10 @@
 
     .header-meta{
       color:rgba(255,255,255,.42);
-      font-size:9px;
+      font-size:12px;
       font-weight:600;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     /* HERO */
@@ -105,15 +105,15 @@
     .kicker{
       margin-bottom:16px;
       color:var(--gold-soft);
-      font-size:10px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.19em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     h1,h2,h3{
       margin:0;
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-weight:600;
     }
 
@@ -140,10 +140,10 @@
     .hero-side strong{
       display:block;
       color:#fff;
-      font-size:10px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:8px;
     }
 
@@ -178,10 +178,10 @@
     .context-label{
       margin-bottom:14px;
       color:#8f713d;
-      font-size:9px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .context-panel h2{
@@ -209,10 +209,10 @@
       padding:11px 0;
       border-bottom:1px solid rgba(7,17,31,.10);
       color:#3f4b5d;
-      font-size:9px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .context-index span{
@@ -245,7 +245,7 @@
     .form-header p{
       margin:8px 0 0;
       color:var(--slate);
-      font-size:11px;
+      font-size:12px;
       line-height:1.6;
     }
 
@@ -253,10 +253,10 @@
       padding:7px 9px;
       border:1px solid rgba(183,144,75,.38);
       color:#8a6a3f;
-      font-size:8px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.11em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       white-space:nowrap;
     }
 
@@ -278,18 +278,18 @@
 
     .section-no{
       color:#9a7a45;
-      font-size:9px;
+      font-size:12px;
       font-weight:700;
       letter-spacing:.11em;
     }
 
     .section-heading h3{
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       color:#1c2738;
-      font-size:11px;
+      font-size:13px;
       font-weight:700;
-      letter-spacing:.09em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .grid{
@@ -308,15 +308,15 @@
 
     label,.legend{
       color:#344054;
-      font-size:9px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     .help{
       color:var(--muted);
-      font-size:10px;
+      font-size:12px;
       margin-top:-2px;
     }
 
@@ -326,7 +326,7 @@
       background:#fff;
       color:#111827;
       padding:12px 12px;
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
       outline:none;
       border-radius:0;
@@ -363,7 +363,7 @@
       padding:8px 0;
       border-bottom:1px solid #eef0f3;
       color:#475467;
-      font-size:11px;
+      font-size:12px;
       font-weight:500;
       text-transform:none;
       letter-spacing:0;
@@ -393,7 +393,7 @@
       max-width:500px;
       margin:0;
       color:rgba(255,255,255,.55);
-      font-size:10px;
+      font-size:12px;
       line-height:1.65;
     }
 
@@ -403,11 +403,11 @@
       background:var(--gold);
       border:1px solid var(--gold);
       color:var(--navy);
-      font-family:"Inter",Arial,sans-serif;
-      font-size:9px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       font-weight:800;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       cursor:pointer;
       white-space:nowrap;
       transition:.2s ease;
@@ -432,10 +432,10 @@
       justify-content:space-between;
       gap:20px;
       flex-wrap:wrap;
-      font-size:9px;
+      font-size:12px;
       font-weight:600;
-      letter-spacing:.09em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     @media(max-width:1024px){
@@ -546,7 +546,7 @@
         font-size:16px;
       }
     }
-  
+
 /* =========================================================
    TBG RESPONSIVE COMPATIBILITY — MOBILE / TABLET / DESKTOP
    ========================================================= */
@@ -739,7 +739,7 @@ footer {
   }
 
   .kicker {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: .16em;
   }
 
@@ -755,11 +755,11 @@ footer {
   }
 
   .hero-side strong {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .hero-side p {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .assessment-shell {
@@ -772,7 +772,7 @@ footer {
   }
 
   .context-panel p {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .context-index {
@@ -803,11 +803,11 @@ footer {
   }
 
   .form-header p {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .confidential {
-    font-size: 7.5px;
+    font-size: 12px;
     padding: 6px 8px;
   }
 
@@ -821,7 +821,7 @@ footer {
   }
 
   .section-heading h3 {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .grid,
@@ -834,11 +834,11 @@ footer {
   }
 
   label, .legend {
-    font-size: 8.5px;
+    font-size: 12px;
   }
 
   .help {
-    font-size: 9.5px;
+    font-size: 12px;
   }
 
   input,
@@ -853,7 +853,7 @@ footer {
   }
 
   .option {
-    font-size: 11px;
+    font-size: 12px;
     padding: 7px 0;
   }
 
@@ -865,7 +865,7 @@ footer {
   }
 
   .submit-band p {
-    font-size: 9.5px;
+    font-size: 12px;
   }
 
   .submit-btn {
@@ -880,7 +880,7 @@ footer {
   .footer-inner {
     flex-direction: column;
     gap: 8px;
-    font-size: 8.5px;
+    font-size: 12px;
   }
 }
 
@@ -907,13 +907,17 @@ footer {
   }
 
   .submit-btn {
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: .10em;
   }
 }
 
 </style>
-<meta name="description" content="Request a confidential executive assessment for Caribbean real estate acquisition, development entitlements, hospitality investment or institutional advisory."><link rel="canonical" href="https://thebucklergroup.com/executive-engagement-assessment.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Investment Advisory | Executive Assessment | TBG"><meta property="og:description" content="Request a confidential executive assessment for Caribbean real estate acquisition, development entitlements, hospitality investment or institutional advisory."><meta property="og:url" content="https://thebucklergroup.com/executive-engagement-assessment.html"><meta name="twitter:card" content="summary_large_image"></head>
+<meta name="description" content="Request a confidential executive assessment for Caribbean real estate acquisition, development entitlements, hospitality investment or institutional advisory."><link rel="canonical" href="https://thebucklergroup.com/executive-engagement-assessment.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Investment Advisory | Executive Assessment | TBG"><meta property="og:description" content="Request a confidential executive assessment for Caribbean real estate acquisition, development entitlements, hospitality investment or institutional advisory."><meta property="og:url" content="https://thebucklergroup.com/executive-engagement-assessment.html"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
+</head>
 <body>
 
 <header class="site-header">

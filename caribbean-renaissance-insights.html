@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caribbean Renaissance™ | Institutional Investment Research | TBG</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
+
   <style>
     :root{
       --ink:#151515;
@@ -25,7 +25,7 @@
       margin:0;
       background:var(--paper);
       color:var(--ink);
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       line-height:1.72;
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
@@ -48,7 +48,7 @@
       display:flex;
       align-items:center;
       gap:12px;
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:16px;
       letter-spacing:.01em;
       white-space:nowrap;
@@ -63,9 +63,9 @@
     .nav{
       display:flex;
       gap:22px;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.14em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       color:rgba(255,255,255,.72);
     }
@@ -80,11 +80,11 @@
     .crumb{
       display:inline-block;
       color:var(--gold);
-      font-size:11px;
+      font-size:13px;
       line-height:1;
       font-weight:800;
-      letter-spacing:.17em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:34px;
     }
 
@@ -99,7 +99,7 @@
       margin:0 auto 14px;
     }
     .masthead-wordmark{
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       color:#111;
       font-size:18px;
       line-height:1;
@@ -108,10 +108,10 @@
     }
     .masthead-publication{
       color:var(--gold);
-      font-size:10px;
+      font-size:12px;
       font-weight:800;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .masthead-rule{
       width:118px;
@@ -125,9 +125,9 @@
       align-items:center;
       gap:10px;
       color:#4b4b4b;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.16em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       margin:0 0 16px;
     }
@@ -141,7 +141,7 @@
     .headline{
       max-width:770px;
       margin:0;
-      font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-weight:600;
       font-size:clamp(34px,4.6vw,46px);
       line-height:.98;
@@ -151,7 +151,7 @@
     .deck{
       max-width:720px;
       margin:22px 0 0;
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:20px;
       line-height:1.35;
       color:#343434;
@@ -170,8 +170,8 @@
       display:block;
       color:#111;
       font-size:12px;
-      text-transform:uppercase;
-      letter-spacing:.12em;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       margin-bottom:6px;
     }
@@ -208,9 +208,9 @@
     }
     .toc-title{
       color:#111;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.14em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       margin-bottom:14px;
     }
@@ -225,7 +225,7 @@
     }
     .article-body p{
       margin:0 0 24px;
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:18px;
       line-height:1.82;
       color:#242424;
@@ -236,7 +236,7 @@
       color:#191919;
     }
     .article-body h2{
-      font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:26px;
       line-height:1.06;
       letter-spacing:-.02em;
@@ -246,11 +246,11 @@
       color:#111;
     }
     .article-body .short-line{
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
       line-height:1.5;
-      text-transform:uppercase;
-      letter-spacing:.12em;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       color:#2f2f2f;
       margin-bottom:12px;
@@ -259,7 +259,7 @@
       margin:44px 0;
       padding:22px 0 22px 28px;
       border-left:3px solid var(--gold);
-      font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:29px;
       line-height:1.1;
       letter-spacing:-.02em;
@@ -275,14 +275,14 @@
     }
     .note-box strong{
       display:block;
-      font-size:11px;
-      text-transform:uppercase;
-      letter-spacing:.14em;
+      font-size:13px;
+      text-transform:none;
+      letter-spacing:.01em;
       margin-bottom:10px;
       color:var(--gold);
     }
     .note-box p{
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:14px;
       line-height:1.7;
       color:#3f3f3f;
@@ -296,9 +296,9 @@
     .related-title{
       margin:44px 0 14px;
       color:#111;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.16em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
     }
     .article-footer{
@@ -315,15 +315,15 @@
     .footer-card span{
       display:block;
       color:var(--gold);
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.14em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       margin-bottom:8px;
     }
     .footer-card strong{
       display:block;
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:24px;
       line-height:1.05;
       color:#111;
@@ -334,8 +334,8 @@
       padding:34px 5vw;
       border-top:1px solid rgba(155,116,41,.34);
       font-size:12px;
-      letter-spacing:.08em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       display:flex;
       justify-content:space-between;
       gap:20px;
@@ -357,15 +357,15 @@
       .pullquote{font-size:29px;}
       .article-footer{grid-template-columns:1fr;}
     }
-  
+
 
     /* Founding Paper refinement */
     .series-kicker{
       color:var(--gold);
-      font-size:10px;
+      font-size:12px;
       font-weight:800;
-      letter-spacing:.22em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin:0 0 14px;
     }
     .paper-type{
@@ -373,11 +373,11 @@
       align-items:center;
       gap:10px;
       color:var(--gold);
-      font-size:10px;
+      font-size:12px;
       line-height:1;
       font-weight:800;
-      letter-spacing:.22em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin:0 0 16px;
     }
     .paper-type::before{
@@ -387,16 +387,16 @@
       background:var(--gold);
     }
     .section-label{
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       color:var(--gold);
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:.16em;
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       margin:42px 0 14px;
     }
     .principle-line{
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:21px;
       line-height:1.35;
       color:#07111f;
@@ -407,7 +407,11 @@
     }
 
   </style>
-<meta name="description" content="The Caribbean Renaissance™ founding paper examines institutional capacity, capital formation and regional coordination shaping Caribbean investment."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance-insights.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Institutional Investment Research | TBG"><meta property="og:description" content="The Caribbean Renaissance™ founding paper examines institutional capacity, capital formation and regional coordination shaping Caribbean investment."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance-insights.html"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Caribbean Renaissance™","mainEntityOfPage":"https://thebucklergroup.com/caribbean-renaissance-insights.html","author":{"@type":"Organization","name":"The Buckler Group"},"publisher":{"@type":"Organization","name":"The Buckler Group","logo":{"@type":"ImageObject","url":"https://thebucklergroup.com/assets-images/tbg-logo-new.png"}},"about":"Caribbean"}</script></head>
+<meta name="description" content="The Caribbean Renaissance™ founding paper examines institutional capacity, capital formation and regional coordination shaping Caribbean investment."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance-insights.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Institutional Investment Research | TBG"><meta property="og:description" content="The Caribbean Renaissance™ founding paper examines institutional capacity, capital formation and regional coordination shaping Caribbean investment."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance-insights.html"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Caribbean Renaissance™","mainEntityOfPage":"https://thebucklergroup.com/caribbean-renaissance-insights.html","author":{"@type":"Organization","name":"The Buckler Group"},"publisher":{"@type":"Organization","name":"The Buckler Group","logo":{"@type":"ImageObject","url":"https://thebucklergroup.com/assets-images/tbg-logo-new.png"}},"about":"Caribbean"}</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
+</head>
 <body>
   <header class="topbar">
     <a href="/" class="brand" aria-label="The Buckler Group Home"><img class="brand-crest" src="assets-images/tbg-logo-new.png" alt="The Buckler Group crest"><span>The Buckler Group</span></a>

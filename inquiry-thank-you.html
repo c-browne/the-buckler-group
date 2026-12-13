@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="inquiry">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inquiry Received | The Buckler Group</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
   <style>
     :root{--navy:#07111f;--gold:#b7904b;--white:#fff}
     *{box-sizing:border-box}
@@ -20,20 +20,20 @@
         radial-gradient(circle at 75% 25%,rgba(183,144,75,.14),transparent 30%),
         linear-gradient(135deg,#07111f,#0d1a2b);
       color:var(--white);
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
     }
     .panel{max-width:820px;text-align:center}
     .eyebrow{
       color:var(--gold);
-      text-transform:uppercase;
-      letter-spacing:.2em;
-      font-size:11px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:13px;
       font-weight:700;
       margin-bottom:20px;
     }
     h1{
       margin:0;
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:clamp(48px,7vw,86px);
       font-weight:600;
       line-height:.95;
@@ -56,12 +56,16 @@
       border:1px solid var(--gold);
       color:var(--navy);
       text-decoration:none;
-      text-transform:uppercase;
-      letter-spacing:.13em;
-      font-size:11px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:13px;
       font-weight:800;
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
 </head>
 <body>
   <main class="panel">
