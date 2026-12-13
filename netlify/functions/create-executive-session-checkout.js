@@ -174,9 +174,22 @@ exports.handler = async (event) => {
       url: checkoutSession.url
     });
   } catch (error) {
+    // Log identifiers only: Stripe error objects and messages can include
+    // submitted billing or contact details.
     console.error(
       "Executive Session checkout error:",
-      error
+      {
+        name: error?.name,
+        // Configuration errors raised by this function carry no user data.
+        message: /^[A-Z_]+ is not configured\.$/.test(String(error?.message))
+          ? error.message
+          : undefined,
+        type: error?.type,
+        code: error?.code,
+        param: error?.param,
+        statusCode: error?.statusCode,
+        requestId: error?.requestId
+      }
     );
 
     return jsonResponse(500, {

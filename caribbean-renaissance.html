@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="framework">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caribbean Renaissance™ | Development & Investment Framework | TBG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
 
   <style>
     :root{
@@ -29,7 +29,7 @@
 
     body{
       margin:0;
-      font-family:"Inter", Arial, sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       color:var(--ink);
       background:var(--bone);
       line-height:1.55;
@@ -60,7 +60,7 @@
     }
 
     .brand .wordmark{
-      font-family:Georgia, "Times New Roman", serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:22px;
       font-weight:500;
       letter-spacing:.01em;
@@ -73,8 +73,8 @@
       display:flex;
       gap:24px;
       font-size:12px;
-      text-transform:uppercase;
-      letter-spacing:.08em;
+      text-transform:none;
+      letter-spacing:.01em;
       color:rgba(255,255,255,.82);
       align-items:center;
     }
@@ -114,15 +114,15 @@
 
     .eyebrow{
       color:var(--gold);
-      text-transform:uppercase;
-      letter-spacing:.18em;
+      text-transform:none;
+      letter-spacing:.01em;
       font-size:12px;
       font-weight:800;
       margin-bottom:22px;
     }
 
     h1,h2,h3{
-      font-family:Georgia, "Times New Roman", serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       line-height:1;
       margin:0;
       font-weight:600;
@@ -157,8 +157,8 @@
       min-width:220px;
       padding:15px 24px;
       border:1px solid var(--gold);
-      text-transform:uppercase;
-      letter-spacing:.13em;
+      text-transform:none;
+      letter-spacing:.01em;
       font-size:12px;
       font-weight:800;
       transition:.24s ease;
@@ -224,15 +224,15 @@
 
     .label{
       color:var(--gold-dark);
-      text-transform:uppercase;
-      letter-spacing:.16em;
-      font-size:11px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:13px;
       font-weight:800;
     }
 
     .mandate-statement{
       color:var(--navy);
-      font-family:"Cormorant Garamond", Georgia, serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:clamp(34px, 4vw, 62px);
       line-height:1.06;
       letter-spacing:-.045em;
@@ -288,7 +288,7 @@
     .diaspora-line strong{
       display:block;
       color:var(--gold);
-      font-family:"Cormorant Garamond", Georgia, serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:36px;
       line-height:1;
       margin-bottom:12px;
@@ -296,9 +296,9 @@
 
     .diaspora-line span{
       color:rgba(255,255,255,.68);
-      font-size:11px;
-      text-transform:uppercase;
-      letter-spacing:.12em;
+      font-size:13px;
+      text-transform:none;
+      letter-spacing:.01em;
       font-weight:800;
       line-height:1.45;
     }
@@ -323,9 +323,9 @@
 
     .pillar-num{
       color:var(--gold-dark);
-      font-size:11px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:800;
     }
 
@@ -365,9 +365,9 @@
 
     .index-card .tag{
       color:var(--gold-dark);
-      text-transform:uppercase;
-      letter-spacing:.14em;
-      font-size:10px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:12px;
       font-weight:800;
       margin-bottom:24px;
     }
@@ -409,9 +409,9 @@
     .jurisdiction-card span{
       display:block;
       color:var(--gold-dark);
-      text-transform:uppercase;
-      letter-spacing:.14em;
-      font-size:10px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:12px;
       font-weight:800;
       margin-bottom:18px;
     }
@@ -419,7 +419,7 @@
     .jurisdiction-card strong{
       display:block;
       color:var(--navy);
-      font-family:"Cormorant Garamond", Georgia, serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:32px;
       line-height:1;
       letter-spacing:-.03em;
@@ -453,9 +453,9 @@
 
     .architecture-row span{
       color:var(--gold-dark);
-      text-transform:uppercase;
-      letter-spacing:.14em;
-      font-size:10px;
+      text-transform:none;
+      letter-spacing:.01em;
+      font-size:12px;
       font-weight:800;
     }
 
@@ -506,7 +506,7 @@
       font-size:13px;
     }
 
-    
+
     /* Institutional refinements */
     .section-head{
       max-width:1180px;
@@ -526,7 +526,7 @@
       font-size:20px;
     }
     .mandate-statement{
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-weight:400;
       letter-spacing:-.03em;
     }
@@ -534,7 +534,7 @@
     .index-card h3,
     .jurisdiction-card strong,
     .pillar-row h3{
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-weight:400;
     }
 
@@ -581,15 +581,15 @@
   <style id="crf-enhanced-people-centered-styles">
     .crf-enhanced{background:#f7f3ea;color:#07111f;padding:96px 5vw 85px;border-bottom:1px solid rgba(7,17,31,.1)}
     .crf-enhanced .section-inner{max-width:1220px;margin:0 auto}
-    .crf-enhanced-kicker{font:700 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#8a6a3f;margin-bottom:17px}
-    .crf-enhanced h2{font:500 clamp(44px,5.4vw,78px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.025em;max-width:930px;margin:0 0 22px}
-    .crf-enhanced-intro{font:400 clamp(15px,1.5vw,18px)/1.8 Inter,Arial,sans-serif;color:#4e5b65;max-width:900px;margin:0 0 40px}
+    .crf-enhanced-kicker{font:700 12px/1.5 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.01em;text-transform:none;color:#8a6a3f;margin-bottom:17px}
+    .crf-enhanced h2{font:500 clamp(44px,5.4vw,78px)/1.04 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);letter-spacing:-.025em;max-width:930px;margin:0 0 22px}
+    .crf-enhanced-intro{font:400 clamp(15px,1.5vw,18px)/1.8 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);color:#4e5b65;max-width:900px;margin:0 0 40px}
     .crf-enhanced-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(183,144,75,.28);border:1px solid rgba(183,144,75,.28)}
     .crf-enhanced-grid article{background:#fff;padding:28px 22px;min-width:0}
-    .crf-enhanced-grid article span{display:block;font:700 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;color:#8a6a3f;margin-bottom:20px}
-    .crf-enhanced-grid h3{font:500 28px/1.13 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
-    .crf-enhanced-grid p{font:400 13px/1.75 Inter,Arial,sans-serif;color:#596570;margin:0}
-    .crf-enhanced-signature{font:500 clamp(28px,3vw,41px)/1.2 "Cormorant Garamond",Georgia,serif;text-align:center;margin:35px 0 0}
+    .crf-enhanced-grid article span{display:block;font:700 12px/1.5 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.13em;color:#8a6a3f;margin-bottom:20px}
+    .crf-enhanced-grid h3{font:500 28px/1.13 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);margin:0 0 12px}
+    .crf-enhanced-grid p{font:400 13px/1.75 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);color:#596570;margin:0}
+    .crf-enhanced-signature{font:500 clamp(28px,3vw,41px)/1.2 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);text-align:center;margin:35px 0 0}
     @media(max-width:900px){.crf-enhanced{padding:70px 5vw}.crf-enhanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.crf-enhanced{padding:56px 18px}.crf-enhanced-grid{grid-template-columns:1fr}.crf-enhanced-grid article{padding:24px 20px}.crf-enhanced h2{font-size:46px}}
   </style>
@@ -597,18 +597,18 @@
 /* Unified editorial typography and spatial rhythm */
 :root{--navy:#07111f;--bone:#f7f3ea;--gold:#b7904b}
 html{scroll-padding-top:92px}
-body{font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.mandate-statement,.diaspora-line strong,.jurisdiction-card strong,.crf-enhanced h2,.crf-enhanced h3,.crf-enhanced-signature{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:500!important}
+body{font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.mandate-statement,.diaspora-line strong,.jurisdiction-card strong,.crf-enhanced h2,.crf-enhanced h3,.crf-enhanced-signature{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif)!important;font-weight:500!important}
 h1,h2,h3{letter-spacing:-.025em!important}
 .topbar{padding:15px max(5vw,24px);min-height:78px}
-.brand .wordmark{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600}
-nav{gap:25px;font-size:10px;letter-spacing:.14em;font-weight:600}
+.brand .wordmark{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);font-size:26px;font-weight:600}
+nav{gap:25px;font-size:12px;letter-spacing:.14em;font-weight:600}
 section{padding:clamp(72px,8vw,112px) 5vw}
 .section-inner,.hero-inner,.cta-inner{max-width:1180px;margin-left:auto;margin-right:auto}
 .hero{min-height:75vh;padding-top:clamp(112px,13vw,180px);padding-bottom:clamp(100px,11vw,160px)}
 .hero h1{font-size:clamp(68px,9.2vw,128px)!important;font-weight:500!important;line-height:.94!important;letter-spacing:-.045em!important;max-width:950px}
 .hero-subtitle{font-size:clamp(16px,1.65vw,19px)!important;line-height:1.8!important;max-width:680px!important;margin-top:30px!important;font-weight:400}
-.eyebrow,.label,.pillar-num,.index-card .tag,.jurisdiction-card span,.architecture-row span,.crf-enhanced-kicker{font-family:Inter,Arial,sans-serif!important;font-size:10px!important;font-weight:600!important;letter-spacing:.16em!important;line-height:1.6!important}
+.eyebrow,.label,.pillar-num,.index-card .tag,.jurisdiction-card span,.architecture-row span,.crf-enhanced-kicker{font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;line-height:1.6!important}
 .section-head{max-width:900px;margin-bottom:46px}
 .section-head h2{font-size:clamp(45px,5.3vw,74px)!important;line-height:1.05!important;max-width:900px;letter-spacing:-.03em!important}
 .section-head p{font-size:16px!important;line-height:1.8!important;max-width:670px!important;margin-top:18px!important}
@@ -620,7 +620,7 @@ section{padding:clamp(72px,8vw,112px) 5vw}
 .diaspora-line{margin-top:28px;border-top:1px solid rgba(255,255,255,.19)}
 .diaspora-line div{min-height:110px;padding:28px 24px 0 0}
 .diaspora-line strong{font-size:34px!important}
-.diaspora-line span{font-size:10px!important;font-weight:600!important;letter-spacing:.09em!important}
+.diaspora-line span{font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important}
 .pillar-row{grid-template-columns:100px minmax(210px,300px) minmax(0,1fr);gap:32px;padding:27px 0;align-items:start}
 .pillar-row h3{font-size:clamp(29px,2.8vw,38px)!important;line-height:1.13!important}
 .pillar-row p{font-size:14px!important;line-height:1.85!important;max-width:620px}
@@ -633,7 +633,7 @@ section{padding:clamp(72px,8vw,112px) 5vw}
 .architecture-row h3{font-size:clamp(30px,3vw,41px)!important;line-height:1.1!important}
 .cta-band{padding:80px 5vw}
 .cta-band h2{font-size:clamp(39px,4.5vw,63px)!important;line-height:1.08!important}
-.btn{font-size:10px!important;font-weight:600!important;letter-spacing:.12em!important;min-width:185px;padding:16px 22px}
+.btn{font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important;min-width:185px;padding:16px 22px}
 .crf-enhanced{padding-top:100px;padding-bottom:100px}
 .crf-enhanced h2{font-size:clamp(48px,5.9vw,82px)!important;line-height:1.04!important;max-width:890px}
 .crf-enhanced-intro{font-size:16px!important;line-height:1.85!important;max-width:770px}
@@ -642,20 +642,24 @@ section{padding:clamp(72px,8vw,112px) 5vw}
 .crf-enhanced-grid p{font-size:13px!important;line-height:1.85!important}
 .crf-enhanced-signature{margin-top:40px}
 @media(max-width:1050px){nav{display:flex;flex-wrap:wrap;gap:12px 18px}.mandate-grid,.architecture-row{grid-template-columns:1fr;gap:15px}.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jurisdiction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar-row{grid-template-columns:85px minmax(180px,270px) minmax(0,1fr)}}
-@media(max-width:700px){.topbar{position:relative;display:block;padding:17px 20px}.brand .wordmark{font-size:24px}nav{display:flex;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:20px;padding-top:15px;font-size:10px}.hero{min-height:auto;padding:95px 20px 95px}.hero h1{font-size:clamp(55px,12vw,77px)!important}.hero-subtitle{font-size:16px!important}.section-head h2{font-size:clamp(44px,10vw,60px)!important}section{padding:65px 20px}.pillar-row{grid-template-columns:1fr;gap:9px;padding:25px 0}.pillar-row h3{font-size:34px!important}.index-grid,.jurisdiction-grid,.crf-enhanced-grid{grid-template-columns:1fr}.diaspora-grid{grid-template-columns:1fr;gap:25px}.diaspora-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mandate-statement{font-size:39px!important}.cta-inner{display:block}.cta-band{padding:68px 20px}.hero-actions{gap:12px}.crf-enhanced{padding:72px 20px}.crf-enhanced h2{font-size:53px!important}}
+@media(max-width:700px){.topbar{position:relative;display:block;padding:17px 20px}.brand .wordmark{font-size:24px}nav{display:flex;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:20px;padding-top:15px;font-size:12px}.hero{min-height:auto;padding:95px 20px 95px}.hero h1{font-size:clamp(55px,12vw,77px)!important}.hero-subtitle{font-size:16px!important}.section-head h2{font-size:clamp(44px,10vw,60px)!important}section{padding:65px 20px}.pillar-row{grid-template-columns:1fr;gap:9px;padding:25px 0}.pillar-row h3{font-size:34px!important}.index-grid,.jurisdiction-grid,.crf-enhanced-grid{grid-template-columns:1fr}.diaspora-grid{grid-template-columns:1fr;gap:25px}.diaspora-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mandate-statement{font-size:39px!important}.cta-inner{display:block}.cta-band{padding:68px 20px}.hero-actions{gap:12px}.crf-enhanced{padding:72px 20px}.crf-enhanced h2{font-size:53px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <style id="tbg-framework-banner-branding">
 /* Consistent original TBG crest and editorial hero photography */
 .topbar .brand{display:inline-flex;align-items:center;gap:12px;min-width:0}
 .topbar .tbg-framework-crest{display:block;width:54px;height:54px;object-fit:contain;flex:none}
-.topbar .wordmark{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:25px!important;font-weight:600!important;letter-spacing:.005em!important}
+.topbar .wordmark{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif)!important;font-size:25px!important;font-weight:600!important;letter-spacing:.005em!important}
 .hero{background:linear-gradient(90deg,rgba(7,17,31,.96) 0%,rgba(7,17,31,.86) 43%,rgba(7,17,31,.48) 100%),url("https://thebucklergroup.com/assets-images/Guyana%20Executive%20Intelligence%20photo.webp") center 48%/cover no-repeat!important}
 .hero::before{border-color:rgba(183,144,75,.22)}
 .hero-inner{max-width:1180px}
 .hero h1{text-shadow:0 3px 22px rgba(0,0,0,.18)}
 @media(max-width:700px){.topbar .tbg-framework-crest{width:44px;height:44px}.topbar .wordmark{font-size:22px!important}.hero{background:linear-gradient(90deg,rgba(7,17,31,.94),rgba(7,17,31,.76)),url("https://thebucklergroup.com/assets-images/Guyana%20Executive%20Intelligence%20photo.webp") center/cover no-repeat!important}}
-</style><meta name="description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Development & Investment Framework | TBG"><meta property="og:description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance.html"><meta name="twitter:card" content="summary_large_image"></head>
+</style><meta name="description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Development & Investment Framework | TBG"><meta property="og:description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance.html"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
+</head>
 
 <body>
   <header class="topbar">
@@ -667,7 +671,7 @@ section{padding:clamp(72px,8vw,112px) 5vw}
       <a href="#mandate">Mandate</a>
       <a href="#diaspora">Diaspora Return</a>
       <a href="#framework">Framework</a>
-      <a href="charter-membership.html">EXODUS™</a>
+      <a href="/charter-membership">EXODUS™</a>
     </nav>
   </header>
 
@@ -846,7 +850,7 @@ section{padding:clamp(72px,8vw,112px) 5vw}
       <div class="cta-inner">
         <h2>Participate in the Caribbean Renaissance™ through EXODUS™.</h2>
         <div class="hero-actions">
-          <a href="charter-membership.html" class="btn primary">Request Participation</a>
+          <a href="/charter-membership" class="btn primary">Request Participation</a>
           <a href="index.html" class="btn secondary">Return to TBG</a>
         </div>
       </div>

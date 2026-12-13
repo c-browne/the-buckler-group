@@ -68,8 +68,8 @@ exports.handler=async event=>{
   for(const k of Object.keys(fields))if(fields[k]===''||fields[k]===undefined||(Array.isArray(fields[k])&&!fields[k].length))delete fields[k];
   try{
     const r=await fetch('https://api.airtable.com/v0/'+encodeURIComponent(baseId)+'/'+encodeURIComponent(SURVEY_TABLE),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({records:[{fields}],typecast:true}),signal:AbortSignal.timeout(10000)});
-    if(!r.ok){const e=await r.text();console.error('Grenada survey Airtable write failed',{status:r.status,requestId,detail:e.slice(0,300)});return response(502,{error:'We could not save your survey response. Please contact TBG.',requestId})}
+    if(!r.ok){const e=await r.json().catch(()=>({}));const t=typeof e.error==='string'?e.error:e.error?.type;const errorType=typeof t==='string'&&/^[A-Z0-9_]+$/.test(t)?t:'UNKNOWN';console.error('Grenada survey Airtable write failed',{status:r.status,requestId,errorType});return response(502,{error:'We could not save your survey response. Please contact TBG.',requestId})}
     return redirect();
-  }catch(e){console.error('Grenada survey request failed',{requestId,message:e?.message});return response(502,{error:'Your survey response could not be confirmed. Please contact TBG.',requestId})}
+  }catch(e){console.error('Grenada survey request failed',{requestId,name:e?.name});return response(502,{error:'Your survey response could not be confirmed. Please contact TBG.',requestId})}
 };
 exports._test={score,tier,parse};

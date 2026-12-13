@@ -22,7 +22,7 @@ html{
 
 body{
   margin:0;
-  font-family:"Inter",Arial,sans-serif;
+  font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
   color:var(--ink);
   background:var(--bone);
   line-height:1.6;
@@ -65,7 +65,7 @@ select{
 }
 
 .brand-name{
-  font-family:"Cormorant Garamond",Georgia,serif;
+  font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
   font-size:23px;
   font-weight:600;
 }
@@ -74,9 +74,9 @@ nav{
   display:flex;
   align-items:center;
   gap:22px;
-  font-size:10px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.01em;
+  text-transform:none;
   color:rgba(255,255,255,.76);
 }
 
@@ -108,9 +108,9 @@ nav a:hover{
 
 .eyebrow{
   color:var(--gold);
-  font-size:10px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.01em;
+  text-transform:none;
   font-weight:800;
   margin-bottom:17px;
 }
@@ -118,7 +118,7 @@ nav a:hover{
 h1,
 h2,
 h3{
-  font-family:"Cormorant Garamond",Georgia,serif;
+  font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
   line-height:1.03;
   margin:0;
   font-weight:600;
@@ -151,9 +151,9 @@ h1{
   justify-content:center;
   padding:15px 20px;
   border:1px solid var(--gold);
-  font-size:10px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.01em;
+  text-transform:none;
   font-weight:800;
 }
 
@@ -198,16 +198,16 @@ h1{
 .metric-grid strong{
   display:block;
   color:var(--gold);
-  font-family:"Cormorant Garamond",serif;
+  font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
   font-size:38px;
 }
 
 .metric-grid span{
   display:block;
   color:rgba(255,255,255,.5);
-  font-size:9px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.01em;
+  text-transform:none;
 }
 
 .journey-strip{
@@ -225,7 +225,7 @@ h1{
 
 .journey-strip span{
   color:var(--gold);
-  font-size:10px;
+  font-size:12px;
 }
 
 .journey-strip strong{
@@ -237,7 +237,7 @@ h1{
 .journey-strip p{
   margin:0;
   color:var(--slate);
-  font-size:11px;
+  font-size:12px;
 }
 
 .section{
@@ -280,7 +280,7 @@ h1{
 
 .agenda span{
   color:var(--gold);
-  font-size:11px;
+  font-size:12px;
   font-weight:800;
 }
 
@@ -319,7 +319,7 @@ h1{
 
 .benefit-grid span{
   color:var(--gold);
-  font-size:10px;
+  font-size:12px;
 }
 
 .benefit-grid h3{
@@ -356,7 +356,7 @@ h1{
 }
 
 .price{
-  font-family:"Cormorant Garamond",serif;
+  font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
   font-size:64px;
   color:var(--gold-light);
   margin:18px 0;
@@ -393,10 +393,10 @@ label{
   display:block;
   margin:28px 0 8px;
   color:var(--navy);
-  font-size:10px;
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  letter-spacing:.01em;
+  text-transform:none;
 }
 
 select{
@@ -418,14 +418,14 @@ select{
 }
 
 .selection-panel span{
-  font-size:10px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.01em;
+  text-transform:none;
   color:var(--slate);
 }
 
 .selection-panel strong{
-  font-family:"Cormorant Garamond",serif;
+  font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
   font-size:40px;
   color:var(--gold);
 }
@@ -437,9 +437,9 @@ select{
   border:0;
   background:var(--navy);
   color:#fff;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  font-size:11px;
+  text-transform:none;
+  letter-spacing:.01em;
+  font-size:13px;
   font-weight:800;
   cursor:pointer;
 }
@@ -451,7 +451,7 @@ select{
 
 .legal-note{
   color:var(--slate);
-  font-size:11px;
+  font-size:12px;
   line-height:1.6;
   margin-top:18px;
 }
@@ -493,9 +493,9 @@ select{
 
 .footer-column h4{
   color:var(--gold);
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.14em;
+  font-size:12px;
+  text-transform:none;
+  letter-spacing:.01em;
 }
 
 .footer-column a,
@@ -510,7 +510,7 @@ select{
   padding-top:22px;
   display:flex;
   justify-content:space-between;
-  font-size:10px;
+  font-size:12px;
 }
 
 .footer-bottom div{

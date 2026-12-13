@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="engagement">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The Buckler Group Executive Engagement Assessment confirmation" />
   <title>Assessment Received | The Buckler Group</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
 
   <style>
     :root{
@@ -36,7 +36,7 @@
       flex-direction:column;
       background:var(--navy);
       color:var(--white);
-      font-family:"Inter",Arial,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       -webkit-text-size-adjust:100%;
     }
 
@@ -72,7 +72,7 @@
     }
 
     .brand-name{
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:22px;
       font-weight:600;
       letter-spacing:.005em;
@@ -81,10 +81,10 @@
 
     .header-meta{
       color:rgba(255,255,255,.42);
-      font-size:9px;
+      font-size:12px;
       font-weight:600;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     main{
@@ -107,17 +107,17 @@
 
     .kicker{
       color:var(--gold-soft);
-      font-size:10px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.19em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:16px;
     }
 
     h1{
       margin:0;
       max-width:700px;
-      font-family:"Cormorant Garamond",Georgia,serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       font-size:clamp(46px,5.4vw,74px);
       font-weight:600;
       line-height:.97;
@@ -148,10 +148,10 @@
       border:1px solid var(--gold);
       background:var(--gold);
       color:var(--navy);
-      font-size:9px;
+      font-size:12px;
       font-weight:800;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       transition:.2s ease;
     }
 
@@ -167,10 +167,10 @@
 
     .review-panel .eyebrow{
       color:#fff;
-      font-size:10px;
+      font-size:12px;
       font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:10px;
     }
 
@@ -201,10 +201,10 @@
       justify-content:space-between;
       gap:20px;
       flex-wrap:wrap;
-      font-size:9px;
+      font-size:12px;
       font-weight:600;
-      letter-spacing:.09em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
 
     @media(max-width:900px){
@@ -270,7 +270,7 @@
       .footer-inner{
         flex-direction:column;
         gap:8px;
-        font-size:8.5px;
+        font-size:12px;
       }
     }
 
@@ -287,6 +287,10 @@
       }
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
 </head>
 
 <body>

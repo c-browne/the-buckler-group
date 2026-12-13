@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tbg-sys" data-tbg="form-classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,7 +29,7 @@
       margin:0;
       background:var(--navy);
       color:var(--white);
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
     }
@@ -63,27 +63,27 @@
       margin:0;
       font-size:22px;
       line-height:1.05;
-      letter-spacing:.12em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:400;
       white-space:nowrap;
     }
     .brand-subtitle{
       margin:7px 0 0;
       color:var(--gold);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.20em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .access-marker{
       padding:9px 12px;
       border:1px solid rgba(201,162,74,.44);
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:9px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
       white-space:nowrap;
     }
 
@@ -100,10 +100,10 @@
     .eyebrow{
       margin:0 0 16px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10.5px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .headline{
       margin:0;
@@ -120,17 +120,17 @@
       background:rgba(201,162,74,.09);
       border:1px solid rgba(201,162,74,.26);
       color:#f2dcaa;
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.13em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .rule{width:66px;height:1px;background:var(--gold);margin:26px 0 22px}
     .lead{
       margin:0 0 16px;
       max-width:520px;
       color:var(--muted-2);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:14.5px;
       line-height:1.72;
     }
@@ -144,17 +144,17 @@
     .distinction strong{
       display:block;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10.5px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.4;
-      letter-spacing:.15em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:6px;
     }
     .distinction p{
       margin:0;
       color:#e1e7ed;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
       line-height:1.62;
     }
@@ -176,17 +176,17 @@
     .principle h3{
       margin:0;
       color:var(--gold);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.35;
-      letter-spacing:.14em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:400;
     }
     .principle p{
       margin:0;
       color:#dbe3eb;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13.5px;
       line-height:1.58;
     }
@@ -216,10 +216,10 @@
       margin:0 0 8px;
       text-align:center;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:9.5px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .form-title{
       margin:0;
@@ -228,15 +228,15 @@
       font-size:21px;
       line-height:1.26;
       font-weight:400;
-      letter-spacing:.07em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .form-subtitle{
       margin:11px auto 0;
       max-width:560px;
       text-align:center;
       color:var(--muted);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:12.5px;
       line-height:1.52;
     }
@@ -245,10 +245,10 @@
     .section-label{
       margin:24px 0 13px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.15em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .section-label:first-of-type{margin-top:0}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -257,8 +257,8 @@
       display:block;
       margin:0 0 6px;
       color:#dbe3eb;
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11.5px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.3;
     }
     .req{color:var(--gold)}
@@ -269,7 +269,7 @@
       background:rgba(4,17,30,.90);
       color:#f7fbff;
       padding:11px 11px;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13.5px;
       outline:none;
     }
@@ -312,16 +312,16 @@
     .question-note{
       margin:-3px 0 9px;
       color:var(--muted);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10.5px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.45;
     }
     .selection-status{
       min-height:16px;
       margin:-6px 0 13px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10.5px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
     }
     .submit{
       width:100%;
@@ -332,10 +332,10 @@
       color:var(--navy);
       padding:14px 17px;
       cursor:pointer;
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11.5px;
-      letter-spacing:.17em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:13px;
+      letter-spacing:.01em;
+      text-transform:none;
       font-weight:700;
     }
     .submit:hover{filter:brightness(1.06)}
@@ -343,8 +343,8 @@
       margin:12px 0 0;
       text-align:center;
       color:var(--muted);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.4;
     }
     .form-status{
@@ -354,8 +354,8 @@
       border:1px solid rgba(201,162,74,.35);
       color:#f5e6bd;
       background:rgba(201,162,74,.08);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:11.5px;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
       line-height:1.45;
     }
     .form-status.show{display:block}
@@ -377,10 +377,10 @@
     .framework-kicker{
       margin:0 0 10px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .framework-title{
       margin:0;
@@ -392,7 +392,7 @@
     .framework-copy{
       margin:0;
       color:var(--muted-2);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13.5px;
       line-height:1.68;
       max-width:610px;
@@ -415,10 +415,10 @@
     }
     .framework-number{
       color:rgba(201,162,74,.72);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.17em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
       margin-bottom:20px;
     }
     .framework-item h3{
@@ -432,7 +432,7 @@
     .framework-item p{
       margin:0;
       color:#d7dee6;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:12.5px;
       line-height:1.56;
     }
@@ -452,10 +452,10 @@
     .contact-kicker{
       margin:0 0 10px;
       color:var(--gold-soft);
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:10px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
+      font-size:12px;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .executive-contact-heading h2{
       margin:0;
@@ -467,22 +467,22 @@
     .executive-contact-copy p{
       margin:0 0 14px;
       color:var(--muted-2);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13.5px;
       line-height:1.68;
     }
     .executive-contact-copy a{
       display:inline-block;
       color:var(--gold);
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
       font-size:13px;
       line-height:1.4;
-      letter-spacing:.08em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       border-bottom:1px solid rgba(201,162,74,.38);
       padding-bottom:4px;
     }
-    .contact-note{margin-top:16px!important;margin-bottom:0!important;color:var(--muted)!important;font-size:11.5px!important}
+    .contact-note{margin-top:16px!important;margin-bottom:0!important;color:var(--muted)!important;font-size:12px!important}
 
     .footer{
       max-width:var(--max);
@@ -496,19 +496,19 @@
     }
     .footer-brand{display:flex;align-items:center;gap:14px}
     .footer-logo{width:58px;height:auto;display:block}
-    .footer h3{margin:0 0 4px;font-size:17px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
-    .footer p{margin:0;color:#d8e1e9;font-family:Arial,Helvetica,sans-serif;font-size:12px}
+    .footer h3{margin:0 0 4px;font-size:17px;font-weight:400;letter-spacing:.01em;text-transform:none}
+    .footer p{margin:0;color:#d8e1e9;font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:12px}
     .motto{
       padding-left:30px;
       border-left:1px solid var(--gold);
       color:var(--gold);
       font-size:20px;
       line-height:1.18;
-      letter-spacing:.05em;
-      text-transform:uppercase;
+      letter-spacing:.01em;
+      text-transform:none;
       white-space:nowrap;
     }
-    .copyright{text-align:right;color:#d8e0e8;font-family:Arial,Helvetica,sans-serif;font-size:12px}
+    .copyright{text-align:right;color:#d8e0e8;font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:12px}
 
     @media(max-width:1060px){
       .header{flex-direction:column;align-items:flex-start}
@@ -534,6 +534,10 @@
       .motto{white-space:normal;font-size:19px}
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbg-system.css">
 </head>
 
 <body>
