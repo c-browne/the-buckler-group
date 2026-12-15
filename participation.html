@@ -357,6 +357,19 @@
       text-align:center;
     }
     .success[hidden]{display:none}
+    .form-error{
+      margin:18px 0 0;
+      border:1px solid #754545;
+      background:#351f2b;
+      padding:14px 18px;
+      color:var(--danger);
+      font-size:14px;
+      text-align:center;
+    }
+    .form-error[hidden]{display:none}
+    .form-error:focus{outline:none}
+    .submit[disabled]{cursor:progress;filter:saturate(.6);opacity:.75}
+    .field-invalid{border-color:#c46a6a!important;box-shadow:0 0 0 1px #c46a6a}
 
     .site-footer{border-top:1px solid rgba(214,181,109,.34);background:var(--navy);color:#aebbc7}
     .footer-inner{
@@ -506,7 +519,7 @@
 
     <article class="application">
       <div class="application-meta" aria-label="Session information">
-        <div class="meta"><span class="meta-label">Jurisdiction</span><span class="meta-value">Not selected</span></div>
+        <div class="meta"><span class="meta-label">Session jurisdiction</span><span class="meta-value">Not selected</span></div>
         <div class="meta"><span class="meta-label">Date</span><span class="meta-value">To be confirmed</span></div>
         <div class="meta"><span class="meta-label">Format</span><span class="meta-value">Private Executive Session</span></div>
       </div>
@@ -516,6 +529,8 @@
         <input type="hidden" name="form-name" value="participation"><div id="tci-turnstile" style="display:none;margin:16px 0"></div>
         <input type="hidden" name="campaign" value="strategic-sessions-2026">
         <input type="hidden" name="session_jurisdiction" value="">
+        <input type="hidden" name="session_slug" value="">
+        <input type="hidden" name="session_client" value="">
         <input type="hidden" name="referral_partner"><input type="hidden" name="referral_code">
         <input type="hidden" name="referral_category"><input type="hidden" name="referral_entry_url">
         <input type="hidden" name="code_of_conduct_version" value="2026-09-16.1">
@@ -538,15 +553,19 @@
           </div>
           <div class="form-grid">
             <div class="field">
-              <label for="country">Country / jurisdiction <span class="required">*</span></label>
+              <label for="country">Your country / jurisdiction <span class="required">*</span></label>
               <select id="country" name="country_jurisdiction" required>
                 <option value="">Select country / jurisdiction</option>
                 <option>Antigua & Barbuda</option>
+                <option>The Bahamas</option>
+                <option>Barbados</option>
+                <option>Dominican Republic</option>
                 <option>Turks and Caicos Islands</option>
 
                 <option>Grenada</option>
                 <option>Guyana</option>
                 <option>Jamaica</option>
+                <option>Trinidad and Tobago</option>
                 <option>Tobago</option>
                 <option>United States</option>
                 <option>Canada</option>
@@ -629,6 +648,7 @@
           <a class="post-session-tab" id="grenadaSurveyTab" href="/grenada-post-session-survey.html">Post-Session Survey · Closed Executive Session™ Consideration</a>
           <p class="privacy">Information is reviewed privately and is not shared.</p>
           <p class="success" id="success" role="status" hidden></p>
+          <p class="form-error" id="form-error" role="alert" tabindex="-1" hidden></p>
         </div>
       </form>
     </article>
@@ -638,6 +658,7 @@
     <div class="footer-inner"><span class="motto">Many Islands. One Civilization.</span><span>© 2026 The Buckler Group. All rights reserved.</span></div>
   </footer>
 
+  <script src="/shared/session-registry.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded",function(){
       const form=document.querySelector('form[name="participation"]');
@@ -646,25 +667,18 @@
       const formStartedAt=document.querySelector("#form_started_at");
       const error=document.querySelector("#terms-error");
       const success=document.querySelector("#success");
+      const formError=document.querySelector("#form-error");
       const grenadaSurveyTab=document.querySelector("#grenadaSurveyTab");
-      const sessions={
-        guyana:["Guyana","July 24, 2026"],
-        grenada:["Grenada","September 25, 2026"],
-        "turks-caicos":["Turks & Caicos Islands","October 29, 2026"],
-        "turks-and-caicos":["Turks & Caicos Islands","October 29, 2026"],
-
-        "dominican-republic":["Dominican Republic","January 22, 2027"],
-        "st-vincent":["St. Vincent & the Grenadines","February 19, 2027"],
-        "bahamas":["The Bahamas","May 21, 2027"],
-        "jamaica":["Jamaica","March 12, 2027"],
-        "barbados":["Barbados","April 16, 2027"],
-
-        "saint-lucia":["Saint Lucia","September 17, 2027"],
-        "suriname":["Suriname","October 15, 2027"]
-      };
+      // Sessions come from the shared authoritative registry (/shared/session-registry.js), which the
+      // registration function also uses. If it fails to load, session_slug still carries the URL key and
+      // the server resolves it.
+      const registry=window.TBG_SESSION_REGISTRY || null;
       const query=new URLSearchParams(location.search);
-      const jurisdiction=query.get("jurisdiction") || "";
-      const session=Object.prototype.hasOwnProperty.call(sessions,jurisdiction) ? sessions[jurisdiction] : null;
+      const jurisdiction=(query.get("jurisdiction") || "").trim().slice(0,80);
+      const found=registry && jurisdiction ? registry.find(jurisdiction) : null;
+      const unavailable=Boolean(registry && jurisdiction && found && !registry.isAccepting(found));
+      const sessionRecord=found && !unavailable ? found : null;
+      const session=sessionRecord ? [sessionRecord.label, sessionRecord.dateLabel || "To be confirmed"] : null;
       const referrals=Object.freeze({
         "AAREPNY":["African American Real Estate Professionals of New York","Executive Outreach Partner"],
         "TBG-GRD-NYCC-TTO-01":["Consulate General of Trinidad and Tobago in New York","New York Consular Corps"],
@@ -690,14 +704,22 @@
       const meta=document.querySelectorAll('.meta-value');
       meta[0].textContent=session ? (session[0]) : "Not selected";
       meta[1].textContent=session ? session[1] : "To be confirmed";
-      form.elements.session_jurisdiction.value=session ? (session[0]==="Turks & Caicos Islands" ? "Turks and Caicos Islands" : session[0]) : "";
+      form.elements.session_jurisdiction.value=sessionRecord ? sessionRecord.name : "";
+      form.elements.session_slug.value=sessionRecord ? sessionRecord.slug : (registry ? "" : jurisdiction);
+      form.elements.session_client.value="1";
+      if(unavailable){
+        meta[0].textContent="Not available";
+        showError("The "+found.label+" Strategic Session is not accepting applications. You may still submit a general application, or choose a session from the 2027 calendar.",false);
+      }
       if(grenadaSurveyTab) grenadaSurveyTab.classList.toggle("is-visible",Boolean(session && session[0]==="Grenada"));
       form.elements.referral_partner.value=referral ? referral[0] : "";
       form.elements.referral_code.value=referral ? referralCode : "";
       form.elements.referral_category.value=referral ? referral[1] : "";
       form.elements.referral_entry_url.value=location.href.slice(0,500);
       formStartedAt.value=String(Date.now());
-      if(session&&(session[0]==='Turks & Caicos Islands' || session[0]==='Turks and Caicos Islands')){
+      const submitButton=form.querySelector('button[type="submit"]');
+      const isTci=Boolean(sessionRecord && sessionRecord.name==="Turks and Caicos Islands");
+      if(isTci){
         const widget=document.getElementById('tci-turnstile');
         widget.style.display='block';
         fetch('/.netlify/functions/tci-config',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(config=>{
@@ -710,6 +732,25 @@
         }).catch(()=>{widget.textContent='Anti-bot verification is temporarily unavailable. Registration cannot be submitted at this time.';form.querySelector('button[type="submit"]').disabled=true;});
       }
 
+      function showError(message,focus){
+        formError.textContent=message;
+        formError.hidden=false;
+        if(focus) formError.focus();
+      }
+      function clearError(){
+        formError.hidden=true;
+        formError.textContent="";
+        form.querySelectorAll(".field-invalid").forEach(el=>{el.classList.remove("field-invalid");el.removeAttribute("aria-invalid");});
+      }
+      function markField(name){
+        const control=name==="interest" ? form.querySelector('input[name="interest[]"]') : form.elements[name];
+        const el=control && (control.length && !control.tagName ? control[0] : control);
+        if(!el || el.type==="hidden") return false;
+        el.classList.add("field-invalid");
+        el.setAttribute("aria-invalid","true");
+        el.focus({preventScroll:false});
+        return true;
+      }
       function sync(showError){
         if(consent.checked){
           if(!acceptedAt.value)acceptedAt.value=new Date().toISOString();
@@ -722,15 +763,61 @@
         }
       }
       consent.addEventListener("change",()=>sync(false));
+      let submitting=false;
+      function setBusy(busy){
+        submitting=busy;
+        submitButton.disabled=busy;
+        submitButton.setAttribute("aria-busy",String(busy));
+        submitButton.textContent=busy ? "Submitting…" : "Submit application";
+      }
+      // Restore the button if the page is shown again from the back/forward cache.
+      window.addEventListener("pageshow",()=>{ if(submitting) setBusy(false); });
       form.addEventListener("submit",function(event){
         sync(true);
+        if(submitting){ event.preventDefault(); return; }
         if(!form.checkValidity()){
           event.preventDefault();
           form.reportValidity();
           return;
         }
+        clearError();
         success.hidden=false;
         success.textContent="Submitting your application securely…";
+        if(typeof window.fetch!=="function" || typeof window.FormData!=="function" || typeof window.URLSearchParams!=="function"){
+          // Legacy browser: let the native POST continue; the server answers with an HTML page.
+          setTimeout(()=>setBusy(true),0);
+          return;
+        }
+        event.preventDefault();
+        setBusy(true);
+        const controller=typeof AbortController==="function" ? new AbortController() : null;
+        const timer=controller ? setTimeout(()=>controller.abort(),25000) : null;
+        fetch(form.action,{
+          method:"POST",
+          headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8","Accept":"application/json","X-TBG-Submit":"fetch"},
+          body:new URLSearchParams(new FormData(form)).toString(),
+          credentials:"same-origin",
+          signal:controller ? controller.signal : undefined
+        }).then(res=>res.json().catch(()=>({})).then(body=>({res,body}))).then(({res,body})=>{
+          if(timer) clearTimeout(timer);
+          if(res.ok && body && body.ok){
+            success.textContent="Application received. Opening your confirmation…";
+            const target=typeof body.redirect==="string" && body.redirect.charAt(0)==="/" && body.redirect.charAt(1)!=="/" ? body.redirect : "/thank-you/";
+            location.assign(target);
+            return;
+          }
+          success.hidden=true;
+          const reference=body && body.requestId ? " Reference: "+body.requestId+"." : "";
+          const message=(body && typeof body.error==="string" ? body.error : "Your application could not be submitted. Please try again.")+reference+" Your entries have been kept.";
+          showError(message,!(body && body.field && markField(body.field)));
+          if(isTci && window.turnstile){ try{ window.turnstile.reset(document.getElementById("tci-turnstile")); }catch(e){} }
+          setBusy(false);
+        }).catch(()=>{
+          if(timer) clearTimeout(timer);
+          success.hidden=true;
+          showError("We could not reach the application service. Check your connection and try again — your entries have been kept. If this continues, please contact TBG before resubmitting.",true);
+          setBusy(false);
+        });
       });
       sync(false);
     });

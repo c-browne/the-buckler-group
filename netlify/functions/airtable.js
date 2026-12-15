@@ -1,5 +1,6 @@
 // The Buckler Group — v4.5. Additive data migration and submission hardening.
 const { randomUUID } = require('node:crypto');
+const SESSION_REGISTRY = require('../../shared/session-registry.js');
 const TCI_SESSION = 'Turks and Caicos Islands';
 const {createHmac,timingSafeEqual,randomBytes} = require('node:crypto');
 const safeEqual=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length===y.length&&timingSafeEqual(x,y)};
@@ -40,7 +41,6 @@ const AREAS = new Set(['Hospitality & Tourism','Real Estate Development','Infras
 const INTERESTS = new Set(['Strategic Sessions','Partnerships / Collaborations','Advisory Opportunities','EXODUS Membership','Investment Opportunities','Other']);
 const PERSONAS = new Set(['Government / Policy Leader','Institutional Investor','Family Office / UHNW Principal','Developer / Sponsor','Advisor / Consultant','Academic / Institutional Partner','Service Provider']);
 const CAPITAL_RANGES = new Set(['<$1M','$1M-$5M','$5M-$25M','$25M-$100M','$100M+','Not Applicable','Not Disclosed']);
-const SESSIONS = new Set(['Guyana','Grenada','Turks and Caicos Islands','Curaçao','Dominican Republic']);
 const PERSONA_NORMALIZATION = Object.freeze({'Academic / Institutional Partner':'Other / Unclassified'});
 const clean = value => value == null ? '' : Array.isArray(value) ? value.map(item => String(item).trim()).filter(Boolean).join(', ') : String(value).trim();
 const multi = value => !value ? [] : (Array.isArray(value) ? value : String(value).split(',')).map(clean).filter(Boolean);
@@ -85,8 +85,9 @@ function validate(data) {
   if (persona && !PERSONAS.has(persona)) return {statusCode:400,body:{error:'Select a valid applicant description.',field:'applicant_persona'}};
   const capital = clean(data.deployable_capital_range);
   if (capital && !CAPITAL_RANGES.has(capital)) return {statusCode:400,body:{error:'Select a valid capital range.',field:'deployable_capital_range'}};
+  // Session jurisdiction is canonicalized by resolveSession() before validate(); this guards direct callers.
   const session = clean(data.session_jurisdiction);
-  if (session && !SESSIONS.has(session)) return {statusCode:400,body:{error:'Select a valid Strategic Session.',field:'session_jurisdiction'}};
+  if (session && !SESSION_REGISTRY.resolveAccepting(session)) return {statusCode:400,body:{error:SESSION_UNAVAILABLE,field:'session_jurisdiction'}};
   const started = Number(data.form_started_at);
   if (Number.isFinite(started) && Date.now() - started < 2500) return {statusCode:429,body:{error:'Please review the application before submitting.'}};
   return null;
@@ -125,10 +126,64 @@ function escapeFormula(value) { return String(value).replace(/\\/g,'\\\\').repla
 async function listAirtableRecords({token,baseId,tableName,formula,maxRecords=1}) { const query=new URLSearchParams({filterByFormula:formula,maxRecords:String(maxRecords)}); const result=await fetch(`https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableName)}?${query}`,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(8000)}); if (!result.ok) throw new Error(`Airtable lookup failed: ${result.status}`); const body=await result.json(); return Array.isArray(body.records)?body.records:[]; }
 async function findRecentDuplicate(config,data) { const email=escapeFormula(clean(data.email_address).toLowerCase()); const formula=`AND(LOWER({Email Address})='${email}',DATETIME_DIFF(NOW(),{Created Time},'minutes')<15)`; return (await listAirtableRecords({...config,formula}))[0] || null; }
 async function findOrganization(config,name) { const formula=`LOWER({Organization Name})='${escapeFormula(clean(name).toLowerCase())}'`; const records=await listAirtableRecords({...config,formula}); return records.length===1?records[0].id:null; }
+const SESSION_UNAVAILABLE='This Strategic Session is not currently accepting applications. Please choose a session from the 2027 calendar or contact TBG.';
+const header=(event,name)=>{const h=event.headers||{};const key=Object.keys(h).find(k=>k.toLowerCase()===name);return key?String(h[key]):''};
+// Applicant country (country_jurisdiction) and the Strategic Session (session_jurisdiction) are independent fields.
+// The session comes from the hidden session_jurisdiction / session_slug inputs or, for native no-JS
+// submissions, from the ?jurisdiction= key of the same-origin participation page that posted the form.
+function resolveSession(data,event){
+  const supplied=clean(data.session_jurisdiction)||clean(data.session_slug);
+  if(supplied){
+    const session=SESSION_REGISTRY.find(supplied);
+    if(!SESSION_REGISTRY.isAccepting(session)){console.warn('Session jurisdiction rejected',{key:SESSION_REGISTRY.normalizeKey(supplied).slice(0,40),status:session?session.status:'unknown'});return {error:true};}
+    return {session};
+  }
+  // The page script marks its submissions; it has already resolved the session from the URL itself.
+  if(clean(data.session_client))return {session:null};
+  try{
+    const referer=new URL(header(event,'referer'));
+    const host=header(event,'host');
+    if(host&&referer.host===host&&/^\/participation(\.html)?\/?$/.test(referer.pathname)){
+      const key=referer.searchParams.get('jurisdiction');
+      if(key){const session=SESSION_REGISTRY.find(key);if(session&&!SESSION_REGISTRY.isAccepting(session))return {error:true};if(session)return {session};}
+    }
+  }catch{}
+  return {session:null};
+}
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function htmlError(statusCode,body,event){
+  let back='/participation';
+  try{const referer=new URL(header(event,'referer'));if(referer.host===header(event,'host')&&/^\/participation/.test(referer.pathname))back=referer.pathname+referer.search;}catch{}
+  const message=escapeHtml(body&&body.error||'Your application could not be submitted.');
+  const reference=body&&body.requestId?'<p class="ref">Reference: '+escapeHtml(body.requestId)+'</p>':'';
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Application not submitted | The Buckler Group</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#061526;color:#f7fbff;font:16px/1.55 Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:24px;box-sizing:border-box}main{max-width:560px;border:1px solid rgba(255,255,255,.15);background:#0a2035;padding:32px}h1{font:500 30px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;color:#d6b56d}p{margin:0 0 14px;color:#aebbc7}.msg{color:#ffb5b5;border-left:3px solid #754545;padding-left:12px}.ref{font-size:12px}a{color:#d6b56d}</style></head><body><main><h1>Your application was not submitted</h1><p class="msg" role="alert">'+message+'</p>'+reference+'<p>Use your browser&rsquo;s Back button to return to the application &mdash; your entries are normally kept. Or <a href="'+escapeHtml(back)+'">reopen the application</a>.</p></main></body></html>';
+  return {statusCode,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'},body:html};
+}
+// Response shape depends on the caller: the enhanced participation form asks for JSON (inline messages),
+// a native browser POST receives an HTML page instead of raw JSON; other callers keep the original contract.
+function adaptResponse(result,event){
+  const accept=header(event,'accept').toLowerCase();
+  const fetchClient=header(event,'x-tbg-submit').toLowerCase()==='fetch'||accept.startsWith('application/json');
+  if(fetchClient){
+    if(result.statusCode===302)return response(200,{ok:true,redirect:result.headers.Location});
+    return result;
+  }
+  if(accept.includes('text/html')&&result.statusCode>=400){
+    let body={};try{body=JSON.parse(result.body)}catch{}
+    return htmlError(result.statusCode,body,event);
+  }
+  return result;
+}
 exports.handler = async function handler(event) {
+  return adaptResponse(await processSubmission(event),event);
+};
+async function processSubmission(event) {
   if (event.httpMethod !== 'POST') return response(405,{error:'Method not allowed. Submit the participation form.'});
   let data; try { data=parse(event); } catch (error) { return response(error.statusCode || 400,{error:error.statusCode===413?'Form submission is too large.':'Invalid form body.'}); }
   if (clean(data['bot-field']) || clean(data.company_fax)) return redirect();
+  const resolved=resolveSession(data,event);
+  if (resolved.error) return response(400,{error:SESSION_UNAVAILABLE,field:'session_jurisdiction'});
+  data.session_jurisdiction=resolved.session?resolved.session.name:'';
   if(clean(data.session_jurisdiction)===TCI_SESSION && !clean(data.form_started_at))return response(400,{error:'Missing form timing verification.'});
   if (data.code_of_conduct_accepted !== 'yes' || !ACCEPTED_CONDUCT_VERSIONS.has(clean(data.code_of_conduct_version))) return response(400,{error:'Accept the current Strategic Session Code of Conduct before submitting.',field:'code_of_conduct_accepted'});
   if (data.confirmation !== 'yes') return response(400,{error:'Confirm the application is accurate before submitting.',field:'confirmation'});
@@ -166,7 +221,7 @@ exports.handler = async function handler(event) {
 
   try {
     const result=await fetch(`https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableName)}`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({records:[{fields:buildApplicationFields(data,{organizationRecordId,requestId,signals})}],typecast:true}),signal:AbortSignal.timeout(10000)});
-    if (!result.ok) { const detail=await result.json().catch(()=>({})); const errorType=typeof detail.error?.type==='string' && /^[A-Z0-9_]+$/.test(detail.error.type)?detail.error.type:'UNKNOWN'; console.error('Airtable write failed',{status:result.status,errorType,requestId}); return response(502,{error:'We could not save your application. Please contact TBG before resubmitting.',requestId}); }
+    if (!result.ok) { const detail=await result.json().catch(()=>({})); const rawType=detail.error?.type||detail.error||detail.errors?.[0]?.error||detail.errors?.[0]?.type; const errorType=typeof rawType==='string' && /^[A-Z0-9_]+$/.test(rawType)?rawType:'UNKNOWN'; console.error('Airtable write failed',{status:result.status,errorType,requestId}); return response(502,{error:'We could not save your application. Please contact TBG before resubmitting.',requestId}); }
     if(isTci){
       if(!returning)return {statusCode:302,headers:{Location:'/thank-you/?session=tci&status=pending','Cache-Control':'no-store'},body:''};
       const secret=process.env.TBG_REGISTRATION_SIGNING_SECRET;
@@ -180,5 +235,5 @@ exports.handler = async function handler(event) {
     }
     return redirect();
   } catch { console.error('Airtable request failed or timed out',{requestId}); return response(502,{error:'Your submission could not be confirmed. Please contact TBG before resubmitting.',requestId}); }
-};
-exports._test = {parse,validate,riskSignals,isHighConfidenceBot,buildApplicationFields};
+}
+exports._test = {parse,validate,riskSignals,isHighConfidenceBot,buildApplicationFields,resolveSession};
