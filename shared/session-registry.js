@@ -30,13 +30,14 @@
     { slug: 'grenada', name: 'Grenada', label: 'Grenada', date: '2026-09-25', dateLabel: 'September 25, 2026', status: 'completed', aliases: [] },
     { slug: 'turks-caicos', name: 'Turks and Caicos Islands', label: 'Turks & Caicos Islands', date: '2026-10-29', dateLabel: 'October 29, 2026', status: 'completed', aliases: ['turks-and-caicos', 'turks-and-caicos-islands', 'tci'] },
     { slug: 'curacao', name: 'Curaçao', label: 'Curaçao', date: null, dateLabel: null, status: 'withdrawn', aliases: [] },
-    { slug: 'dominican-republic', name: 'Dominican Republic', label: 'Dominican Republic', date: '2027-01-22', dateLabel: 'January 22, 2027', status: 'open', aliases: [] },
     { slug: 'st-vincent', name: 'Saint Vincent and the Grenadines', label: 'St. Vincent & the Grenadines', date: '2027-02-19', dateLabel: 'February 19, 2027', status: 'open', aliases: ['saint-vincent', 'st-vincent-and-the-grenadines', 'svg'] },
-    { slug: 'jamaica', name: 'Jamaica', label: 'Jamaica', date: '2027-03-12', dateLabel: 'March 12, 2027', status: 'open', aliases: [] },
-    { slug: 'barbados', name: 'Barbados', label: 'Barbados', date: '2027-04-16', dateLabel: 'April 16, 2027', status: 'open', aliases: [] },
-    { slug: 'bahamas', name: 'The Bahamas', label: 'The Bahamas', date: '2027-05-21', dateLabel: 'May 21, 2027', status: 'open', aliases: ['the-bahamas'] },
-    { slug: 'saint-lucia', name: 'Saint Lucia', label: 'Saint Lucia', date: '2027-09-17', dateLabel: 'September 17, 2027', status: 'open', aliases: ['st-lucia'] },
-    { slug: 'suriname', name: 'Suriname', label: 'Suriname', date: '2027-10-15', dateLabel: 'October 15, 2027', status: 'open', aliases: [] }
+    { slug: 'belize', name: 'Belize', label: 'Belize', date: '2027-03-12', dateLabel: 'March 12, 2027', status: 'open', aliases: [] },
+    { slug: 'suriname', name: 'Suriname', label: 'Suriname', date: '2027-04-16', dateLabel: 'April 16, 2027', status: 'open', aliases: [] },
+    { slug: 'saint-lucia', name: 'Saint Lucia', label: 'Saint Lucia', date: '2027-05-21', dateLabel: 'May 21, 2027', status: 'open', aliases: ['st-lucia'] },
+    { slug: 'barbados', name: 'Barbados', label: 'Barbados', date: '2027-08-27', dateLabel: 'August 27, 2027', status: 'open', aliases: [] },
+    { slug: 'dominican-republic', name: 'Dominican Republic', label: 'Dominican Republic', date: '2027-09-17', dateLabel: 'September 17, 2027', status: 'open', aliases: [] },
+    { slug: 'bahamas', name: 'The Bahamas', label: 'The Bahamas', date: '2027-10-15', dateLabel: 'October 15, 2027', status: 'open', aliases: ['the-bahamas'] },
+    { slug: 'jamaica', name: 'Jamaica', label: 'Jamaica', date: '2027-11-19', dateLabel: 'November 19, 2027', status: 'open', aliases: [] }
   ];
 
   var ACCEPTING = { open: true, completed: true };

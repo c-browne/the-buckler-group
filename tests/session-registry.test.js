@@ -52,7 +52,7 @@ function homepageSlugs() {
 
 test('every homepage calendar link resolves to an open session, and every open session is linked', () => {
   const slugs = homepageSlugs();
-  assert.ok(slugs.length >= 7);
+  assert.ok(slugs.length === 8);
   for (const slug of slugs) {
     const session = registry.find(slug);
     assert.ok(session, `unknown homepage session ${slug}`);
@@ -76,20 +76,21 @@ for (const session of registry.offered()) {
       const result = await handler(form(field));
       assert.equal(result.statusCode, 302, JSON.stringify(field) + ' ' + result.body);
       assert.equal(state.created['Session Jurisdiction'], session.name);
+      assert.equal(state.created['Campaign'], 'strategic-sessions-2027');
       assert.deepEqual(state.created['Country / Jurisdiction'], [CANADA_ID]);
       assert.equal(state.posts, 1);
     }
   });
 }
 
-test('reported case: Jamaica March 12 2027 session with Canada applicant via the enhanced form', async () => {
+test('reported case: Jamaica November 19 2027 session with Canada applicant via the enhanced form', async () => {
   const state = mockAirtable();
   const result = await handler(form({ session_jurisdiction: 'Jamaica', session_slug: 'jamaica' }, { accept: 'application/json', 'x-tbg-submit': 'fetch' }));
   assert.equal(result.statusCode, 200);
   assert.deepEqual(JSON.parse(result.body), { ok: true, redirect: '/thank-you/' });
   assert.equal(state.created['Session Jurisdiction'], 'Jamaica');
   assert.deepEqual(state.created['Country / Jurisdiction'], [CANADA_ID]);
-  assert.equal(registry.find('jamaica').dateLabel, 'March 12, 2027');
+  assert.equal(registry.find('jamaica').dateLabel, 'November 19, 2027');
 });
 
 test('missing session submits a general application without a Session Jurisdiction', async () => {
@@ -189,4 +190,30 @@ test('participation page uses the shared registry and its fields match the backe
     const error = validate({ full_name: 'a', email_address: 'a@b.co', title_position: 'a', organization_company: 'a', country_jurisdiction: option, stakeholder_category: 'Institutional Investor', primary_area_of_interest: 'Hospitality & Tourism', interest: 'Strategic Sessions' });
     assert.equal(error, null, `country option ${option} is rejected`);
   }
+});
+
+test('The eight retained or newly approved session dates match the chronological website calendar', () => {
+  const expected = [
+    ['st-vincent','2027-02-19'],['belize','2027-03-12'],
+    ['suriname','2027-04-16'],['saint-lucia','2027-05-21'],
+    ['barbados','2027-08-27'],['dominican-republic','2027-09-17'],
+    ['bahamas','2027-10-15'],['jamaica','2027-11-19']
+  ];
+  assert.deepEqual(registry.offered().map(s=>[s.slug,s.date]),expected);
+  assert.deepEqual(homepageSlugs(),expected.map(([slug])=>slug));
+  const html = fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  const calendar = html.slice(html.indexOf('2027 Jurisdiction Calendar'),html.indexOf('id="exodus"'));
+  assert.deepEqual([...calendar.matchAll(/datetime="(2027-\d{2}-\d{2})"/g)].map(m=>m[1]),expected.map(([,date])=>date));
+  assert.doesNotMatch(calendar,/inward mission|January|\bJan\b/i);
+});
+test('duplicate prevention is scoped to the selected session, not all requests by that email', async () => {
+  let formula = '';
+  global.fetch = async (url,options={}) => {
+    if(options.method==='POST') return reply({records:[{id:'recSynthetic'}]});
+    if(String(url).includes('Executive%20Applications')) formula = new URL(url).searchParams.get('filterByFormula');
+    return reply({records:[]});
+  };
+  const result = await handler(form({session_slug:'belize'}));
+  assert.equal(result.statusCode,302);
+  assert.ok(formula.includes("({Session Jurisdiction}&'')='Belize'"));
 });

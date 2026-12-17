@@ -185,6 +185,7 @@
       gap:20px;
     }
     .field{margin-bottom:20px}
+    .field-hint{display:block;margin-top:8px;font-size:12px;line-height:1.5;color:#b9c4ce}
     .form-grid .field{margin-bottom:0}
     .form-grid+.field,.field+.form-grid,.form-grid+.form-grid{margin-top:20px}
     label,.group-label{
@@ -527,7 +528,7 @@
       <!-- Production form: submits to the existing Netlify function. -->
       <form action="/.netlify/functions/airtable" method="POST" name="participation">
         <input type="hidden" name="form-name" value="participation"><div id="tci-turnstile" style="display:none;margin:16px 0"></div>
-        <input type="hidden" name="campaign" value="strategic-sessions-2026">
+        <input type="hidden" name="campaign" value="strategic-sessions-2027">
         <input type="hidden" name="session_jurisdiction" value="">
         <input type="hidden" name="session_slug" value="">
         <input type="hidden" name="session_client" value="">
@@ -572,6 +573,7 @@
                 <option>United Kingdom</option>
                 <option>Other</option>
               </select>
+              <small class="field-hint">If your country is not listed, choose Other and specify it in your participation objective.</small>
             </div>
             <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin_profile" type="url" placeholder="https://linkedin.com/in/…"></div>
           </div>
@@ -707,6 +709,8 @@
       form.elements.session_jurisdiction.value=sessionRecord ? sessionRecord.name : "";
       form.elements.session_slug.value=sessionRecord ? sessionRecord.slug : (registry ? "" : jurisdiction);
       form.elements.session_client.value="1";
+      if(sessionRecord && sessionRecord.date) form.elements.campaign.value="strategic-sessions-"+sessionRecord.date.slice(0,4);
+      if(sessionRecord && sessionRecord.status==="open") meta[2].textContent="Strategic Session™ · Invitation following review";
       if(unavailable){
         meta[0].textContent="Not available";
         showError("The "+found.label+" Strategic Session is not accepting applications. You may still submit a general application, or choose a session from the 2027 calendar.",false);
