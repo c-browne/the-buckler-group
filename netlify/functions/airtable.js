@@ -124,7 +124,7 @@ function buildApplicationFields(data,{organizationRecordId,requestId,signals}) {
 }
 function escapeFormula(value) { return String(value).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
 async function listAirtableRecords({token,baseId,tableName,formula,maxRecords=1}) { const query=new URLSearchParams({filterByFormula:formula,maxRecords:String(maxRecords)}); const result=await fetch(`https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableName)}?${query}`,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(8000)}); if (!result.ok) throw new Error(`Airtable lookup failed: ${result.status}`); const body=await result.json(); return Array.isArray(body.records)?body.records:[]; }
-async function findRecentDuplicate(config,data) { const email=escapeFormula(clean(data.email_address).toLowerCase()); const formula=`AND(LOWER({Email Address})='${email}',DATETIME_DIFF(NOW(),{Created Time},'minutes')<15)`; return (await listAirtableRecords({...config,formula}))[0] || null; }
+async function findRecentDuplicate(config,data) { const email=escapeFormula(clean(data.email_address).toLowerCase()); const session=escapeFormula(clean(data.session_jurisdiction)); const formula=`AND(LOWER({Email Address})='${email}',({Session Jurisdiction}&'')='${session}',DATETIME_DIFF(NOW(),{Created Time},'minutes')<15)`; return (await listAirtableRecords({...config,formula}))[0] || null; }
 async function findOrganization(config,name) { const formula=`LOWER({Organization Name})='${escapeFormula(clean(name).toLowerCase())}'`; const records=await listAirtableRecords({...config,formula}); return records.length===1?records[0].id:null; }
 const SESSION_UNAVAILABLE='This Strategic Session is not currently accepting applications. Please choose a session from the 2027 calendar or contact TBG.';
 const header=(event,name)=>{const h=event.headers||{};const key=Object.keys(h).find(k=>k.toLowerCase()===name);return key?String(h[key]):''};
@@ -184,6 +184,7 @@ async function processSubmission(event) {
   const resolved=resolveSession(data,event);
   if (resolved.error) return response(400,{error:SESSION_UNAVAILABLE,field:'session_jurisdiction'});
   data.session_jurisdiction=resolved.session?resolved.session.name:'';
+  if(resolved.session?.date) data.campaign='strategic-sessions-'+resolved.session.date.slice(0,4);
   if(clean(data.session_jurisdiction)===TCI_SESSION && !clean(data.form_started_at))return response(400,{error:'Missing form timing verification.'});
   if (data.code_of_conduct_accepted !== 'yes' || !ACCEPTED_CONDUCT_VERSIONS.has(clean(data.code_of_conduct_version))) return response(400,{error:'Accept the current Strategic Session Code of Conduct before submitting.',field:'code_of_conduct_accepted'});
   if (data.confirmation !== 'yes') return response(400,{error:'Confirm the application is accurate before submitting.',field:'confirmation'});
