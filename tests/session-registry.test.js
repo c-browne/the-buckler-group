@@ -83,14 +83,14 @@ for (const session of registry.offered()) {
   });
 }
 
-test('reported case: Jamaica November 26 2027 session with Canada applicant via the enhanced form', async () => {
+test('reported case: Jamaica November 19 2027 session with Canada applicant via the enhanced form', async () => {
   const state = mockAirtable();
   const result = await handler(form({ session_jurisdiction: 'Jamaica', session_slug: 'jamaica' }, { accept: 'application/json', 'x-tbg-submit': 'fetch' }));
   assert.equal(result.statusCode, 200);
   assert.deepEqual(JSON.parse(result.body), { ok: true, redirect: '/thank-you/' });
   assert.equal(state.created['Session Jurisdiction'], 'Jamaica');
   assert.deepEqual(state.created['Country / Jurisdiction'], [CANADA_ID]);
-  assert.equal(registry.find('jamaica').dateLabel, 'November 26, 2027');
+  assert.equal(registry.find('jamaica').dateLabel, 'November 19, 2027');
 });
 
 test('missing session submits a general application without a Session Jurisdiction', async () => {
@@ -192,12 +192,12 @@ test('participation page uses the shared registry and its fields match the backe
   }
 });
 
-test('Suzette’s eight session dates match the chronological website calendar', () => {
+test('The eight retained or newly approved session dates match the chronological website calendar', () => {
   const expected = [
-    ['st-vincent','2027-02-12'],['belize','2027-03-12'],
-    ['suriname','2027-04-16'],['saint-lucia','2027-05-14'],
-    ['barbados','2027-08-27'],['dominican-republic','2027-09-30'],
-    ['bahamas','2027-10-29'],['jamaica','2027-11-26']
+    ['st-vincent','2027-02-19'],['belize','2027-03-12'],
+    ['suriname','2027-04-16'],['saint-lucia','2027-05-21'],
+    ['barbados','2027-08-27'],['dominican-republic','2027-09-17'],
+    ['bahamas','2027-10-15'],['jamaica','2027-11-19']
   ];
   assert.deepEqual(registry.offered().map(s=>[s.slug,s.date]),expected);
   assert.deepEqual(homepageSlugs(),expected.map(([slug])=>slug));
