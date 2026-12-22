@@ -322,6 +322,9 @@
     .accuracy{margin-top:12px;border:1px solid var(--line);background:var(--soft)}
 
     .submit-row{padding-top:28px}
+    .application-security{margin-bottom:20px}
+    .verification-retry{background:transparent;border:1px solid var(--gold,#c5a55a);color:inherit;padding:10px 16px;font:inherit;cursor:pointer}
+    .verification-retry[hidden]{display:none}
     .submit{
       width:100%;
       min-height:50px;
@@ -527,7 +530,7 @@
 
       <!-- Production form: submits to the existing Netlify function. -->
       <form action="/.netlify/functions/airtable" method="POST" name="participation">
-        <input type="hidden" name="form-name" value="participation"><div id="tci-turnstile" style="display:none;margin:16px 0"></div>
+        <input type="hidden" name="form-name" value="participation">
         <input type="hidden" name="campaign" value="strategic-sessions-2027">
         <input type="hidden" name="session_jurisdiction" value="">
         <input type="hidden" name="session_slug" value="">
@@ -646,7 +649,13 @@
         </section>
 
         <div class="submit-row">
-          <button class="submit" type="submit">Submit application</button>
+          <div class="application-security">
+            <div id="application-verification"></div>
+            <p class="field-hint" id="verification-status" role="status" aria-live="polite">Preparing security verification…</p>
+            <button class="verification-retry" id="retry-verification" type="button" hidden>Retry security check</button>
+            <noscript><p>JavaScript is required for security verification. Please enable it or contact <a href="mailto:info@thebucklergroup.com">info@thebucklergroup.com</a> for assistance.</p></noscript>
+          </div>
+          <button class="submit" type="submit" disabled>Submit application</button>
           <a class="post-session-tab" id="grenadaSurveyTab" href="/grenada-post-session-survey.html">Post-Session Survey · Closed Executive Session™ Consideration</a>
           <p class="privacy">Information is reviewed privately and is not shared.</p>
           <p class="success" id="success" role="status" hidden></p>
@@ -661,6 +670,7 @@
   </footer>
 
   <script src="/shared/session-registry.js"></script>
+  <script src="/assets/application-verification.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded",function(){
       const form=document.querySelector('form[name="participation"]');
@@ -722,19 +732,7 @@
       form.elements.referral_entry_url.value=location.href.slice(0,500);
       formStartedAt.value=String(Date.now());
       const submitButton=form.querySelector('button[type="submit"]');
-      const isTci=Boolean(sessionRecord && sessionRecord.name==="Turks and Caicos Islands");
-      if(isTci){
-        const widget=document.getElementById('tci-turnstile');
-        widget.style.display='block';
-        fetch('/.netlify/functions/tci-config',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(config=>{
-          if(!config.siteKey)throw Error('Missing verification configuration');
-          const script=document.createElement('script');
-          script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-          script.async=true;script.defer=true;
-          script.onload=()=>window.turnstile.render(widget,{sitekey:config.siteKey,theme:'dark'});
-          document.head.appendChild(script);
-        }).catch(()=>{widget.textContent='Anti-bot verification is temporarily unavailable. Registration cannot be submitted at this time.';form.querySelector('button[type="submit"]').disabled=true;});
-      }
+      let verification=null;
 
       function showError(message,focus){
         formError.textContent=message;
@@ -770,12 +768,21 @@
       let submitting=false;
       function setBusy(busy){
         submitting=busy;
-        submitButton.disabled=busy;
+        submitButton.disabled=busy || !verification || !verification.ready;
         submitButton.setAttribute("aria-busy",String(busy));
         submitButton.textContent=busy ? "Submitting…" : "Submit application";
       }
+      if(window.TBGApplicationVerification){
+        verification=window.TBGApplicationVerification.create({
+          window:window,document:document,widget:document.getElementById('application-verification'),
+          status:document.getElementById('verification-status'),retry:document.getElementById('retry-verification'),
+          onStateChange:()=>setBusy(submitting)
+        });
+      }else{
+        document.getElementById('verification-status').textContent='Security verification could not load. Please refresh the page or contact TBG.';
+      }
       // Restore the button if the page is shown again from the back/forward cache.
-      window.addEventListener("pageshow",()=>{ if(submitting) setBusy(false); });
+      window.addEventListener("pageshow",()=>{ if(submitting){if(verification)verification.reset();setBusy(false);} });
       form.addEventListener("submit",function(event){
         sync(true);
         if(submitting){ event.preventDefault(); return; }
@@ -784,24 +791,38 @@
           form.reportValidity();
           return;
         }
-        clearError();
-        success.hidden=false;
-        success.textContent="Submitting your application securely…";
-        if(typeof window.fetch!=="function" || typeof window.FormData!=="function" || typeof window.URLSearchParams!=="function"){
-          // Legacy browser: let the native POST continue; the server answers with an HTML page.
-          setTimeout(()=>setBusy(true),0);
+        event.preventDefault();
+        if(!verification || !verification.ready){
+          showError('Security verification is still loading. Please wait or retry the security check.',true);
           return;
         }
-        event.preventDefault();
+        clearError();
+        success.hidden=false;
+        success.textContent="Completing security verification…";
+        if(typeof window.fetch!=="function" || typeof window.FormData!=="function" || typeof window.URLSearchParams!=="function"){
+          success.hidden=true;
+          showError('Please use a current browser with JavaScript enabled to complete security verification, or contact info@thebucklergroup.com.',true);
+          return;
+        }
         setBusy(true);
         const controller=typeof AbortController==="function" ? new AbortController() : null;
-        const timer=controller ? setTimeout(()=>controller.abort(),25000) : null;
-        fetch(form.action,{
+        let timer=null;
+        verification.verify().then(token=>{
+          if(!form.checkValidity()){
+            form.reportValidity();
+            const error=new Error('Please review the required application fields before submitting.');error.name='TBGVerificationError';throw error;
+          }
+          success.textContent="Submitting your application securely…";
+          timer=controller ? setTimeout(()=>controller.abort(),25000) : null;
+          const payload=new URLSearchParams(new FormData(form));
+          payload.set('cf-turnstile-response',token);
+          return fetch(form.action,{
           method:"POST",
           headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8","Accept":"application/json","X-TBG-Submit":"fetch"},
-          body:new URLSearchParams(new FormData(form)).toString(),
+          body:payload.toString(),
           credentials:"same-origin",
           signal:controller ? controller.signal : undefined
+          });
         }).then(res=>res.json().catch(()=>({})).then(body=>({res,body}))).then(({res,body})=>{
           if(timer) clearTimeout(timer);
           if(res.ok && body && body.ok){
@@ -812,14 +833,15 @@
           }
           success.hidden=true;
           const reference=body && body.requestId ? " Reference: "+body.requestId+"." : "";
-          const message=(body && typeof body.error==="string" ? body.error : "Your application could not be submitted. Please try again.")+reference+" Your entries have been kept.";
+          const message=(body && typeof body.error==="string" ? body.error : res.status===429 ? "Too many submission attempts. Please wait one minute before trying again." : "Your application could not be submitted. Please try again.")+reference+" Your entries have been kept.";
           showError(message,!(body && body.field && markField(body.field)));
-          if(isTci && window.turnstile){ try{ window.turnstile.reset(document.getElementById("tci-turnstile")); }catch(e){} }
+          verification.reset();
           setBusy(false);
-        }).catch(()=>{
+        }).catch(error=>{
           if(timer) clearTimeout(timer);
           success.hidden=true;
-          showError("We could not reach the application service. Check your connection and try again — your entries have been kept. If this continues, please contact TBG before resubmitting.",true);
+          showError(error && error.name==='TBGVerificationError' ? error.message+' Your entries have been kept.' : "We could not reach the application service. Check your connection and try again — your entries have been kept. If this continues, please contact TBG before resubmitting.",true);
+          verification.reset();
           setBusy(false);
         });
       });

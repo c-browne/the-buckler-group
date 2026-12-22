@@ -5,8 +5,9 @@ process.env.AIRTABLE_TOKEN = 'test-token';
 process.env.AIRTABLE_BASE_ID = 'appLvJsO1Q8w5lLnP';
 process.env.AIRTABLE_APPLICATIONS_TABLE = 'Executive Applications';
 process.env.AIRTABLE_ORGANIZATIONS_TABLE = 'Organizations';
+process.env.TURNSTILE_SECRET_KEY = 'test-turnstile-key';
 
-const { handler } = require('../netlify/functions/airtable');
+const { handler } = require('../netlify/functions/_shared/application-handler.cjs');
 
 function form(overrides = {}) {
   const values = {
@@ -16,7 +17,7 @@ function form(overrides = {}) {
     interest:['Strategic Sessions','Investment Opportunities'],applicant_persona:'Institutional Investor',
     deployable_capital_range:'$25M-$100M',session_jurisdiction:'Grenada',
     code_of_conduct_accepted:'yes',code_of_conduct_version:'2026-09-16.1',confirmation:'yes',
-    form_started_at:String(Date.now()-5000),...overrides
+    form_started_at:String(Date.now()-5000),'cf-turnstile-response':'test-valid-challenge',...overrides
   };
   const body = new URLSearchParams();
   for (const [key,value] of Object.entries(values)) {
@@ -26,12 +27,14 @@ function form(overrides = {}) {
 }
 
 function jsonResponse(body,status=200) {
+  if(body?.success===true)body={hostname:'thebucklergroup.com',action:'strategic_session_application',...body};
   return {ok:status>=200&&status<300,status,json:async()=>body};
 }
 
 test('creates a v4.5 application with normalized migration fields', async () => {
   let created;
   global.fetch = async (url,options={}) => {
+    if(String(url).includes('challenges.cloudflare.com'))return jsonResponse({success:true});
     if (options.method === 'POST') {
       created = JSON.parse(options.body).records[0].fields;
       return jsonResponse({records:[{id:'recCreated'}]});
@@ -73,6 +76,7 @@ test('accepts a first-time TCI application but withholds meeting access until ap
 test('blocks a recent duplicate email before creating a record', async () => {
   let posts = 0;
   global.fetch = async (url,options={}) => {
+    if(String(url).includes('challenges.cloudflare.com'))return jsonResponse({success:true});
     if (options.method === 'POST') { posts++; return jsonResponse({records:[]}); }
     if (String(url).includes('Executive%20Applications')) return jsonResponse({records:[{id:'recDuplicate'}]});
     return jsonResponse({records:[]});
@@ -85,6 +89,7 @@ test('blocks a recent duplicate email before creating a record', async () => {
 test('accepts the prior form during the transition and dual-writes its persona', async () => {
   let created;
   global.fetch = async (url,options={}) => {
+    if(String(url).includes('challenges.cloudflare.com'))return jsonResponse({success:true});
     if (options.method === 'POST') {
       created = JSON.parse(options.body).records[0].fields;
       return jsonResponse({records:[{id:'recLegacy'}]});
@@ -130,6 +135,7 @@ test('silently discards high-confidence randomized bot submissions before Airtab
 test('does not block a legitimate applicant who selects every participation option', async () => {
   let posts=0;
   global.fetch = async (url,options={}) => {
+    if(String(url).includes('challenges.cloudflare.com'))return jsonResponse({success:true});
     if (options.method === 'POST') { posts++; return jsonResponse({records:[{id:'recLegit'}]}); }
     return jsonResponse({records:[]});
   };
@@ -147,7 +153,7 @@ test('does not block a legitimate applicant who selects every participation opti
 test('TCI blocks missing Turnstile response before Airtable',async()=>{
  process.env.TURNSTILE_SECRET_KEY='test-turnstile-key';
  global.fetch=async()=>{throw Error('should not fetch')};
- const r=await handler(form({session_jurisdiction:'Turks and Caicos Islands'}));
+ const r=await handler(form({session_jurisdiction:'Turks and Caicos Islands','cf-turnstile-response':''}));
  assert.equal(r.statusCode,400);
 });
 test('TCI blocks missing bot protection configuration closed',async()=>{

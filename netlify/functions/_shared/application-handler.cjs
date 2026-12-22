@@ -1,6 +1,7 @@
 // The Buckler Group — v4.5. Additive data migration and submission hardening.
 const { randomUUID } = require('node:crypto');
-const SESSION_REGISTRY = require('../../shared/session-registry.js');
+const SESSION_REGISTRY = require('../../../shared/session-registry.js');
+const { verifyApplicationChallenge } = require('./application-security.cjs');
 const TCI_SESSION = 'Turks and Caicos Islands';
 const {createHmac,timingSafeEqual,randomBytes} = require('node:crypto');
 const safeEqual=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length===y.length&&timingSafeEqual(x,y)};
@@ -189,24 +190,13 @@ async function processSubmission(event) {
   if (data.code_of_conduct_accepted !== 'yes' || !ACCEPTED_CONDUCT_VERSIONS.has(clean(data.code_of_conduct_version))) return response(400,{error:'Accept the current Strategic Session Code of Conduct before submitting.',field:'code_of_conduct_accepted'});
   if (data.confirmation !== 'yes') return response(400,{error:'Confirm the application is accurate before submitting.',field:'confirmation'});
   const validationError=validate(data); if (validationError) return response(validationError.statusCode,validationError.body);
-  if(clean(data.session_jurisdiction)===TCI_SESSION){
-    const secret=process.env.TURNSTILE_SECRET_KEY;
-    if(!secret)return response(503,{error:'Registration verification is being configured. Please try again later.'});
-    const token=clean(data['cf-turnstile-response']);
-    if(!token)return response(400,{error:'Complete the anti-bot verification.'});
-    try{
-      const result=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-        method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:new URLSearchParams({secret,response:token,remoteip:String(event.headers?.['x-nf-client-connection-ip']||'')}),
-        signal:AbortSignal.timeout(6000)
-      });
-      const check=await result.json();
-      if(!check.success)return response(403,{error:'Anti-bot verification failed. Please retry.'});
-    }catch{return response(503,{error:'Anti-bot verification is temporarily unavailable. Please retry.'})}
-  }
   // Silently discard high-confidence automated submissions before any Airtable lookup/write.
   // This deliberately requires multiple independent signals to avoid blocking legitimate applicants.
   if (isHighConfidenceBot(data)) return redirect();
+  // Every jurisdiction, including general applications and direct API calls, must pass
+  // provider-side verification before any Airtable lookup, write or verification email.
+  const challengeError=await verifyApplicationChallenge(data,header(event,'x-nf-client-connection-ip'));
+  if(challengeError)return response(challengeError.statusCode,{error:challengeError.error,field:'cf-turnstile-response'});
   const token=process.env.AIRTABLE_TOKEN; const baseId=process.env.AIRTABLE_BASE_ID; const tableName=process.env.AIRTABLE_APPLICATIONS_TABLE || 'Executive Applications'; const organizationsTable=process.env.AIRTABLE_ORGANIZATIONS_TABLE || 'Organizations';
   if (!token || !baseId) return response(500,{error:'Registration is temporarily unavailable. Please contact TBG.'});
   if (baseId !== JURISDICTIONS_BASE) { console.error('Jurisdiction mapping base mismatch'); return response(500,{error:'Registration configuration needs attention. Please contact TBG.'}); }

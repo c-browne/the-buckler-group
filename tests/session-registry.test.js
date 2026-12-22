@@ -9,9 +9,10 @@ process.env.AIRTABLE_TOKEN = 'test-token';
 process.env.AIRTABLE_BASE_ID = 'appLvJsO1Q8w5lLnP';
 process.env.AIRTABLE_APPLICATIONS_TABLE = 'Executive Applications';
 process.env.AIRTABLE_ORGANIZATIONS_TABLE = 'Organizations';
+process.env.TURNSTILE_SECRET_KEY = 'test-turnstile';
 
 const registry = require('../shared/session-registry.js');
-const { handler } = require('../netlify/functions/airtable');
+const { handler } = require('../netlify/functions/_shared/application-handler.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const CANADA_ID = 'recVD7yMAap2T3Cu7';
@@ -23,7 +24,7 @@ function form(overrides = {}, headers = {}) {
     organization_company: 'Synthetic Holdings', country_jurisdiction: 'Canada',
     stakeholder_category: 'Institutional Investor', primary_area_of_interest: 'Investment & Capital Markets',
     interest: ['Strategic Sessions'], code_of_conduct_accepted: 'yes', code_of_conduct_version: '2026-09-16.1',
-    confirmation: 'yes', form_started_at: String(Date.now() - 5000), session_client: '1', ...overrides
+    confirmation: 'yes', form_started_at: String(Date.now() - 5000), session_client: '1', 'cf-turnstile-response':'test-token', ...overrides
   };
   const body = new URLSearchParams();
   for (const [key, value] of Object.entries(values)) {
@@ -37,7 +38,7 @@ const reply = (body, status = 200) => ({ ok: status >= 200 && status < 300, stat
 function mockAirtable() {
   const state = { created: null, posts: 0 };
   global.fetch = async (url, options = {}) => {
-    if (String(url).includes('challenges.cloudflare.com')) return reply({ success: true });
+    if (String(url).includes('challenges.cloudflare.com')) return reply({ success: true,hostname:'thebucklergroup.com',action:'strategic_session_application' });
     if (options.method === 'POST') { state.posts++; state.created = JSON.parse(options.body).records[0].fields; return reply({ records: [{ id: 'recSynthetic' }] }); }
     return reply({ records: [] });
   };
@@ -154,16 +155,17 @@ test('enhanced form receives JSON errors with the field for inline display', asy
 test('TCI given by display label still requires Turnstile', async () => {
   process.env.TURNSTILE_SECRET_KEY = 'test-turnstile';
   noFetch();
-  const result = await handler(form({ session_jurisdiction: 'Turks & Caicos Islands' }));
+  const result = await handler(form({ session_jurisdiction: 'Turks & Caicos Islands', 'cf-turnstile-response':'' }));
   assert.equal(result.statusCode, 400);
-  assert.match(JSON.parse(result.body).error, /anti-bot/i);
-  delete process.env.TURNSTILE_SECRET_KEY;
+  assert.match(JSON.parse(result.body).error, /security verification/i);
+  process.env.TURNSTILE_SECRET_KEY='test-turnstile';
 });
 
 test('Airtable quota exhaustion returns a graceful 502 without logging personal data', async () => {
   const lines = []; const original = console.error;
   console.error = (...args) => lines.push(JSON.stringify(args));
-  global.fetch = async (url, options = {}) => options.method === 'POST'
+  global.fetch = async (url, options = {}) => String(url).includes('challenges.cloudflare.com')
+    ? reply({success:true,hostname:'thebucklergroup.com',action:'strategic_session_application'}) : options.method === 'POST'
     ? reply({ errors: [{ error: 'PUBLIC_API_BILLING_LIMIT_EXCEEDED' }] }, 429)
     : reply({ errors: [{ error: 'PUBLIC_API_BILLING_LIMIT_EXCEEDED' }] }, 429);
   try {
@@ -186,7 +188,7 @@ test('participation page uses the shared registry and its fields match the backe
   const options = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1].replace(/&amp;/g, '&'));
   assert.ok(options.length > 5);
   for (const option of options) {
-    const { validate } = require('../netlify/functions/airtable')._test;
+    const { validate } = require('../netlify/functions/_shared/application-handler.cjs')._test;
     const error = validate({ full_name: 'a', email_address: 'a@b.co', title_position: 'a', organization_company: 'a', country_jurisdiction: option, stakeholder_category: 'Institutional Investor', primary_area_of_interest: 'Hospitality & Tourism', interest: 'Strategic Sessions' });
     assert.equal(error, null, `country option ${option} is rejected`);
   }
@@ -209,6 +211,7 @@ test('The eight retained or newly approved session dates match the chronological
 test('duplicate prevention is scoped to the selected session, not all requests by that email', async () => {
   let formula = '';
   global.fetch = async (url,options={}) => {
+    if(String(url).includes('challenges.cloudflare.com'))return reply({success:true,hostname:'thebucklergroup.com',action:'strategic_session_application'});
     if(options.method==='POST') return reply({records:[{id:'recSynthetic'}]});
     if(String(url).includes('Executive%20Applications')) formula = new URL(url).searchParams.get('filterByFormula');
     return reply({records:[]});
