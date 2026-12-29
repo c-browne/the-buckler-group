@@ -1,4 +1,18 @@
+# robots.txt manages crawling. It is not access control.
+# Search and AI-search crawlers are named to make their access explicit; they
+# follow the same rules as every other crawler. Training crawlers (for example
+# GPTBot, Google-Extended, CCBot) are not named and keep the access they had.
+# Pages marked noindex are left crawlable so that crawlers can see the tag.
 User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
 Allow: /
+Disallow: /.netlify/functions/
 
 Sitemap: https://thebucklergroup.com/sitemap.xml
