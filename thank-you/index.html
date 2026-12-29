@@ -407,7 +407,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tbg-system.css">
-</head>
+<style>footer.tbg-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;padding:28px max(6vw,calc((100vw - 1440px)/2));background:#07111f;color:#ccd4df;border-top:1px solid #b7904b66;text-align:left;font:500 12px/1.65 Manrope,Arial;letter-spacing:0}
+footer.tbg-end a{font:500 24px/1.15 "Cormorant Garamond",Georgia;color:white;text-decoration:none}
+footer.tbg-end div,footer.tbg-end div:last-child{margin:0}
+footer.tbg-end .endnote,footer.tbg-end button{color:#e4c894;font:500 12px/1.65 Manrope,Arial}
+@media(max-width:760px){footer.tbg-end{flex-direction:column;align-items:flex-start;gap:12px}}
+.returnNav{display:flex;gap:20px;align-items:center}.header .homeLink{white-space:nowrap;min-height:46px;font-weight:700;text-decoration:none;color:#07111f;background:#dfbd7c}.header .homeLink:hover,.header .homeLink:focus-visible{background:#f6dda6;outline:2px solid white;outline-offset:3px}
+@media(max-width:960px){.returnNav{flex-direction:column;gap:10px}.header{flex-wrap:wrap}}
+@media(max-width:640px){.returnNav{width:100%;align-items:stretch}.returnNav .status{text-align:left}.header .brand{min-width:0}.header .homeLink{width:100%}}
+</style></head>
 
 <body>
   <main class="page">
@@ -421,7 +429,7 @@
           </div>
         </a>
 
-        <div class="status">Submission Received</div>
+        <div class="returnNav"><div class="status">Submission Received</div><a class="btn btn-primary homeLink" href="/">← Return Home</a></div>
       </header>
 
       <div class="main">
@@ -480,10 +488,7 @@
         </div>
       </section>
 
-      <footer class="footer">
-        <div class="motto">Many Islands.<br>One Civilization.</div>
-        <div>© 2026 The Buckler Group. All rights reserved.</div>
-      </footer>
+      <footer class="tbg-end"><a href="/" aria-label="The Buckler Group home">The Buckler Group</a><div>© <span data-tbg-year>2026</span> The Buckler Group, Inc. All rights reserved.</div><span class="endnote">Many Islands. One Civilization.</span></footer>
     </section>
   </main>
 <script>
@@ -510,5 +515,5 @@
  block.append(a,p,c);
  }).catch(()=>{message.textContent='Confirmation could not be loaded. Please reopen your verification link or contact TBG.'});
 })();
-</script></body>
+</script><script>document.querySelectorAll('[data-tbg-year]').forEach(e=>e.textContent=new Date().getFullYear())</script></body>
 </html>

@@ -492,7 +492,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tbg-system.css">
-</head>
+<style>footer.tbg-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;padding:28px max(6vw,calc((100vw - 1440px)/2));background:#07111f;color:#ccd4df;border-top:1px solid #b7904b66;text-align:left;font:500 12px/1.65 Manrope,Arial;letter-spacing:0}
+footer.tbg-end a{font:500 24px/1.15 "Cormorant Garamond",Georgia;color:white;text-decoration:none}
+footer.tbg-end div,footer.tbg-end div:last-child{margin:0}
+footer.tbg-end .endnote,footer.tbg-end button{color:#e4c894;font:500 12px/1.65 Manrope,Arial}
+@media(max-width:760px){footer.tbg-end{flex-direction:column;align-items:flex-start;gap:12px}}
+</style></head>
 <body>
 
   <header class="site-header">
@@ -665,9 +670,7 @@
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner"><span class="motto">Many Islands. One Civilization.</span><span>© 2026 The Buckler Group. All rights reserved.</span></div>
-  </footer>
+  <footer class="tbg-end"><a href="/" aria-label="The Buckler Group home">The Buckler Group</a><div>© <span data-tbg-year>2026</span> The Buckler Group, Inc. All rights reserved.</div><span class="endnote">Building Order. Advancing Opportunity.</span></footer>
 
   <script src="/shared/session-registry.js"></script>
   <script src="/assets/application-verification.js"></script>
@@ -848,5 +851,5 @@
       sync(false);
     });
   </script>
-</body>
+<script>document.querySelectorAll('[data-tbg-year]').forEach(e=>e.textContent=new Date().getFullYear())</script></body>
 </html>

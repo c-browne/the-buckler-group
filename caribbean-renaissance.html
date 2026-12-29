@@ -3,675 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caribbean Renaissance™ | Development & Investment Framework | TBG</title>
-
-
-
-
-  <style>
-    :root{
-      --navy:#07111f;
-      --midnight:#0d1a2b;
-      --ink:#101828;
-      --slate:#667085;
-      --bone:#f7f3ea;
-      --sand:#eee6d8;
-      --gold:#b7904b;
-      --gold-dark:#8a6a3f;
-      --white:#ffffff;
-      --panel:#111c2d;
-      --line:rgba(183,144,75,.35);
-      --soft-line:rgba(7,17,31,.12);
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-
-    body{
-      margin:0;
-      font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);
-      color:var(--ink);
-      background:var(--bone);
-      line-height:1.55;
-    }
-
-    a{color:inherit;text-decoration:none}
-
-    .topbar{
-      background:rgba(7,17,31,.96);
-      color:var(--white);
-      padding:17px 5vw;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      border-bottom:1px solid var(--line);
-      position:sticky;
-      top:0;
-      z-index:20;
-      backdrop-filter:blur(14px);
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      letter-spacing:0;
-      text-transform:none;
-    }
-
-    .brand .wordmark{
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-size:22px;
-      font-weight:500;
-      letter-spacing:.01em;
-      color:var(--white);
-      line-height:1;
-      white-space:nowrap;
-    }
-
-    nav{
-      display:flex;
-      gap:24px;
-      font-size:12px;
-      text-transform:none;
-      letter-spacing:.01em;
-      color:rgba(255,255,255,.82);
-      align-items:center;
-    }
-
-    nav a:hover{color:var(--gold)}
-
-    .hero{
-      min-height:84vh;
-      background:
-        radial-gradient(circle at 14% 18%, rgba(183,144,75,.18), transparent 34%),
-        linear-gradient(135deg, #07111f 0%, #0d1a2b 62%, #050b14 100%);
-      color:#fff;
-      display:grid;
-      align-items:center;
-      padding:8vw 5vw;
-      border-bottom:1px solid var(--line);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .hero:before{
-      content:"";
-      position:absolute;
-      width:520px;
-      height:520px;
-      border:1px solid rgba(183,144,75,.16);
-      right:-170px;
-      bottom:-210px;
-      transform:rotate(38deg);
-    }
-
-    .hero-inner{
-      max-width:1320px;
-      position:relative;
-      z-index:2;
-    }
-
-    .eyebrow{
-      color:var(--gold);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:12px;
-      font-weight:800;
-      margin-bottom:22px;
-    }
-
-    h1,h2,h3{
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      line-height:1;
-      margin:0;
-      font-weight:600;
-    }
-
-    h1{
-      max-width:1080px;
-      font-size:clamp(54px, 8vw, 118px);
-      letter-spacing:-.06em;
-      line-height:.88;
-    }
-
-    .hero-subtitle{
-      max-width:760px;
-      margin:34px 0 0;
-      color:rgba(255,255,255,.78);
-      font-size:21px;
-      line-height:1.7;
-    }
-
-    .hero-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:14px;
-      margin-top:38px;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-width:220px;
-      padding:15px 24px;
-      border:1px solid var(--gold);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:12px;
-      font-weight:800;
-      transition:.24s ease;
-    }
-
-    .btn.primary{
-      background:var(--gold);
-      color:var(--navy);
-    }
-
-    .btn.secondary{
-      color:#fff;
-      border-color:rgba(255,255,255,.38);
-    }
-
-    .btn.dark{
-      background:var(--navy);
-      color:#fff;
-      border-color:var(--navy);
-    }
-
-    .btn:hover{transform:translateY(-1px)}
-
-    section{padding:104px 5vw}
-
-    .section-inner{
-      max-width:1320px;
-      margin:0 auto;
-    }
-
-    .section-head{
-      max-width:1120px;
-      margin-bottom:54px;
-    }
-
-    .section-head h2{
-      color:var(--navy);
-      font-size:clamp(46px,4.2vw,72px);
-      letter-spacing:-.045em;
-      line-height:1.02;
-    }
-
-    .section-head p{
-      max-width:760px;
-      color:#475569;
-      font-size:18px;
-      line-height:1.75;
-      margin:22px 0 0;
-    }
-
-    .mandate-section{
-      background:#fff;
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .mandate-grid{
-      display:grid;
-      grid-template-columns:220px 1fr;
-      gap:70px;
-      border-top:1px solid var(--soft-line);
-      padding-top:58px;
-    }
-
-    .label{
-      color:var(--gold-dark);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:13px;
-      font-weight:800;
-    }
-
-    .mandate-statement{
-      color:var(--navy);
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-size:clamp(34px, 4vw, 62px);
-      line-height:1.06;
-      letter-spacing:-.045em;
-      margin:0;
-      max-width:980px;
-    }
-
-    .diaspora-section{
-      background:var(--navy);
-      color:#fff;
-      border-top:none;
-      border-bottom:none;
-    }
-
-    .diaspora-grid{
-      display:grid;
-      grid-template-columns:.9fr 1.1fr;
-      gap:68px;
-      align-items:end;
-    }
-
-    .diaspora-grid h2{
-      color:#fff;
-      font-size:clamp(44px, 5.8vw, 88px);
-      line-height:.9;
-      letter-spacing:-.055em;
-    }
-
-    .diaspora-copy{
-      color:rgba(255,255,255,.76);
-      font-size:19px;
-      line-height:1.78;
-      margin:0;
-      max-width:760px;
-    }
-
-    .diaspora-line{
-      grid-column:1 / -1;
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      border-top:none;
-      margin-top:56px;
-    }
-
-    .diaspora-line div{
-      min-height:126px;
-      padding:26px 24px 0 0;
-      border-right:none;
-    }
-
-    .diaspora-line div:last-child{border-right:none}
-
-    .diaspora-line strong{
-      display:block;
-      color:var(--gold);
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-size:36px;
-      line-height:1;
-      margin-bottom:12px;
-    }
-
-    .diaspora-line span{
-      color:rgba(255,255,255,.68);
-      font-size:13px;
-      text-transform:none;
-      letter-spacing:.01em;
-      font-weight:800;
-      line-height:1.45;
-    }
-
-    .framework-section{
-      background:var(--bone);
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .pillar-index{
-      border-top:1px solid var(--soft-line);
-    }
-
-    .pillar-row{
-      display:grid;
-      grid-template-columns:120px minmax(240px, 350px) 1fr;
-      gap:34px;
-      padding:28px 0;
-      border-bottom:1px solid var(--soft-line);
-      align-items:start;
-    }
-
-    .pillar-num{
-      color:var(--gold-dark);
-      font-size:13px;
-      letter-spacing:.01em;
-      text-transform:none;
-      font-weight:800;
-    }
-
-    .pillar-row h3{
-      color:var(--navy);
-      font-size:clamp(30px,2.4vw,36px);
-      letter-spacing:-.035em;
-      line-height:1;
-    }
-
-    .pillar-row p{
-      color:#475569;
-      margin:0;
-      font-size:16px;
-      line-height:1.65;
-      max-width:700px;
-    }
-
-    .measurement-section{
-      background:#fff;
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .index-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:1px;
-      background:var(--soft-line);
-      border:1px solid var(--soft-line);
-    }
-
-    .index-card{
-      min-height:285px;
-      padding:34px;
-      background:#fff;
-    }
-
-    .index-card .tag{
-      color:var(--gold-dark);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:12px;
-      font-weight:800;
-      margin-bottom:24px;
-    }
-
-    .index-card h3{
-      color:var(--navy);
-      font-size:36px;
-      letter-spacing:-.03em;
-      margin-bottom:18px;
-    }
-
-    .index-card p{
-      color:#667085;
-      margin:0;
-      font-size:15px;
-      line-height:1.68;
-    }
-
-    .jurisdiction-section{
-      background:var(--bone);
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .jurisdiction-grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      border-top:1px solid var(--soft-line);
-      border-left:1px solid var(--soft-line);
-    }
-
-    .jurisdiction-card{
-      min-height:210px;
-      background:#fff;
-      padding:26px;
-      border-right:1px solid var(--soft-line);
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .jurisdiction-card span{
-      display:block;
-      color:var(--gold-dark);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:12px;
-      font-weight:800;
-      margin-bottom:18px;
-    }
-
-    .jurisdiction-card strong{
-      display:block;
-      color:var(--navy);
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-size:32px;
-      line-height:1;
-      letter-spacing:-.03em;
-      margin-bottom:14px;
-    }
-
-    .jurisdiction-card p{
-      color:#667085;
-      margin:0;
-      font-size:14px;
-      line-height:1.6;
-    }
-
-    .architecture-section{
-      background:#fff;
-      border-bottom:1px solid var(--soft-line);
-    }
-
-    .architecture-stack{
-      border-top:1px solid var(--soft-line);
-    }
-
-    .architecture-row{
-      display:grid;
-      grid-template-columns:260px 1fr 1.1fr;
-      gap:34px;
-      padding:34px 0;
-      border-bottom:1px solid var(--soft-line);
-      align-items:start;
-    }
-
-    .architecture-row span{
-      color:var(--gold-dark);
-      text-transform:none;
-      letter-spacing:.01em;
-      font-size:12px;
-      font-weight:800;
-    }
-
-    .architecture-row h3{
-      color:var(--navy);
-      font-size:40px;
-      letter-spacing:-.035em;
-    }
-
-    .architecture-row p{
-      color:#667085;
-      margin:0;
-      font-size:15px;
-      line-height:1.7;
-      max-width:700px;
-    }
-
-    .cta-band{
-      background:linear-gradient(90deg, var(--navy), #13243b);
-      color:#fff;
-      padding:72px 5vw;
-    }
-
-    .cta-inner{
-      max-width:1320px;
-      margin:0 auto;
-      display:flex;
-      justify-content:space-between;
-      gap:36px;
-      align-items:center;
-    }
-
-    .cta-band h2{
-      color:#fff;
-      font-size:clamp(34px, 4vw, 58px);
-      letter-spacing:-.04em;
-      max-width:760px;
-    }
-
-    footer{
-      background:#050b14;
-      color:rgba(255,255,255,.68);
-      padding:42px 5vw;
-      display:flex;
-      justify-content:space-between;
-      gap:24px;
-      flex-wrap:wrap;
-      font-size:13px;
-    }
-
-
-    /* Institutional refinements */
-    .section-head{
-      max-width:1180px;
-    }
-    .section-head h2{
-      word-break:normal;
-      overflow-wrap:normal;
-      max-width:980px;
-    }
-    .pillar-row{
-      grid-template-columns:110px 320px 1fr;
-    }
-    .diaspora-grid{
-      align-items:center;
-    }
-    .diaspora-copy{
-      font-size:20px;
-    }
-    .mandate-statement{
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-weight:400;
-      letter-spacing:-.03em;
-    }
-    .architecture-row h3,
-    .index-card h3,
-    .jurisdiction-card strong,
-    .pillar-row h3{
-      font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);
-      font-weight:400;
-    }
-
-    @media(max-width:1050px){
-      nav{display:none}
-      .mandate-grid,
-      .diaspora-grid,
-      .architecture-row,
-      .cta-inner{
-        grid-template-columns:1fr;
-        display:grid;
-      }
-      .index-grid,
-      .jurisdiction-grid{
-        grid-template-columns:1fr 1fr;
-      }
-      .pillar-row{
-        grid-template-columns:1fr;
-        gap:14px;
-      }
-      .diaspora-line{
-        grid-template-columns:1fr 1fr;
-      }
-    }
-
-    @media(max-width:700px){
-      .brand .wordmark{font-size:18px}
-      .hero{min-height:auto;padding:92px 5vw}
-      section{padding:76px 5vw}
-      .index-grid,
-      .jurisdiction-grid,
-      .diaspora-line{
-        grid-template-columns:1fr;
-      }
-      .diaspora-line div{
-        border-right:none;
-        border-bottom:none;
-      }
-      .diaspora-line div:last-child{border-bottom:none}
-      .hero-actions{display:grid}
-      .btn{width:100%}
-    }
-  </style>
-  <style id="crf-enhanced-people-centered-styles">
-    .crf-enhanced{background:#f7f3ea;color:#07111f;padding:96px 5vw 85px;border-bottom:1px solid rgba(7,17,31,.1)}
-    .crf-enhanced .section-inner{max-width:1220px;margin:0 auto}
-    .crf-enhanced-kicker{font:700 12px/1.5 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.01em;text-transform:none;color:#8a6a3f;margin-bottom:17px}
-    .crf-enhanced h2{font:500 clamp(44px,5.4vw,78px)/1.04 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);letter-spacing:-.025em;max-width:930px;margin:0 0 22px}
-    .crf-enhanced-intro{font:400 clamp(15px,1.5vw,18px)/1.8 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);color:#4e5b65;max-width:900px;margin:0 0 40px}
-    .crf-enhanced-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(183,144,75,.28);border:1px solid rgba(183,144,75,.28)}
-    .crf-enhanced-grid article{background:#fff;padding:28px 22px;min-width:0}
-    .crf-enhanced-grid article span{display:block;font:700 12px/1.5 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.13em;color:#8a6a3f;margin-bottom:20px}
-    .crf-enhanced-grid h3{font:500 28px/1.13 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);margin:0 0 12px}
-    .crf-enhanced-grid p{font:400 13px/1.75 var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);color:#596570;margin:0}
-    .crf-enhanced-signature{font:500 clamp(28px,3vw,41px)/1.2 var(--tbg-serif,'Cormorant Garamond',Georgia,serif);text-align:center;margin:35px 0 0}
-    @media(max-width:900px){.crf-enhanced{padding:70px 5vw}.crf-enhanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.crf-enhanced{padding:56px 18px}.crf-enhanced-grid{grid-template-columns:1fr}.crf-enhanced-grid article{padding:24px 20px}.crf-enhanced h2{font-size:46px}}
-  </style>
-<style id="tbg-framework-institutional-design-2026">
-/* Unified editorial typography and spatial rhythm */
-:root{--navy:#07111f;--bone:#f7f3ea;--gold:#b7904b}
-html{scroll-padding-top:92px}
-body{font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.mandate-statement,.diaspora-line strong,.jurisdiction-card strong,.crf-enhanced h2,.crf-enhanced h3,.crf-enhanced-signature{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif)!important;font-weight:500!important}
-h1,h2,h3{letter-spacing:-.025em!important}
-.topbar{padding:15px max(5vw,24px);min-height:78px}
-.brand .wordmark{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif);font-size:26px;font-weight:600}
-nav{gap:25px;font-size:12px;letter-spacing:.14em;font-weight:600}
-section{padding:clamp(72px,8vw,112px) 5vw}
-.section-inner,.hero-inner,.cta-inner{max-width:1180px;margin-left:auto;margin-right:auto}
-.hero{min-height:75vh;padding-top:clamp(112px,13vw,180px);padding-bottom:clamp(100px,11vw,160px)}
-.hero h1{font-size:clamp(68px,9.2vw,128px)!important;font-weight:500!important;line-height:.94!important;letter-spacing:-.045em!important;max-width:950px}
-.hero-subtitle{font-size:clamp(16px,1.65vw,19px)!important;line-height:1.8!important;max-width:680px!important;margin-top:30px!important;font-weight:400}
-.eyebrow,.label,.pillar-num,.index-card .tag,.jurisdiction-card span,.architecture-row span,.crf-enhanced-kicker{font-family:var(--tbg-sans,Manrope,"Helvetica Neue",Helvetica,Arial,sans-serif)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;line-height:1.6!important}
-.section-head{max-width:900px;margin-bottom:46px}
-.section-head h2{font-size:clamp(45px,5.3vw,74px)!important;line-height:1.05!important;max-width:900px;letter-spacing:-.03em!important}
-.section-head p{font-size:16px!important;line-height:1.8!important;max-width:670px!important;margin-top:18px!important}
-.mandate-grid{grid-template-columns:170px minmax(0,1fr);gap:48px;padding-top:48px}
-.mandate-statement{font-size:clamp(35px,4.1vw,59px)!important;line-height:1.15!important;letter-spacing:-.025em!important;max-width:880px}
-.diaspora-grid{gap:40px 65px}
-.diaspora-grid h2{font-size:clamp(52px,6vw,84px)!important;line-height:1.02!important}
-.diaspora-copy{font-size:16px!important;line-height:1.85!important;max-width:580px}
-.diaspora-line{margin-top:28px;border-top:1px solid rgba(255,255,255,.19)}
-.diaspora-line div{min-height:110px;padding:28px 24px 0 0}
-.diaspora-line strong{font-size:34px!important}
-.diaspora-line span{font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important}
-.pillar-row{grid-template-columns:100px minmax(210px,300px) minmax(0,1fr);gap:32px;padding:27px 0;align-items:start}
-.pillar-row h3{font-size:clamp(29px,2.8vw,38px)!important;line-height:1.13!important}
-.pillar-row p{font-size:14px!important;line-height:1.85!important;max-width:620px}
-.index-card{min-height:245px;padding:30px 26px}
-.index-card h3{font-size:clamp(28px,2.7vw,37px)!important;line-height:1.1!important;margin-bottom:15px}
-.index-card p,.jurisdiction-card p,.architecture-row p{font-size:14px!important;line-height:1.8!important;color:#536171}
-.jurisdiction-card{padding:27px 23px;min-height:195px}
-.jurisdiction-card strong{font-size:32px!important;line-height:1.12!important}
-.architecture-row{grid-template-columns:180px minmax(220px,330px) minmax(0,1fr);gap:30px;padding:30px 0}
-.architecture-row h3{font-size:clamp(30px,3vw,41px)!important;line-height:1.1!important}
-.cta-band{padding:80px 5vw}
-.cta-band h2{font-size:clamp(39px,4.5vw,63px)!important;line-height:1.08!important}
-.btn{font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important;min-width:185px;padding:16px 22px}
-.crf-enhanced{padding-top:100px;padding-bottom:100px}
-.crf-enhanced h2{font-size:clamp(48px,5.9vw,82px)!important;line-height:1.04!important;max-width:890px}
-.crf-enhanced-intro{font-size:16px!important;line-height:1.85!important;max-width:770px}
-.crf-enhanced-grid article{padding:30px 25px;min-height:235px}
-.crf-enhanced-grid h3{font-size:31px!important;line-height:1.1!important}
-.crf-enhanced-grid p{font-size:13px!important;line-height:1.85!important}
-.crf-enhanced-signature{margin-top:40px}
-@media(max-width:1050px){nav{display:flex;flex-wrap:wrap;gap:12px 18px}.mandate-grid,.architecture-row{grid-template-columns:1fr;gap:15px}.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jurisdiction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar-row{grid-template-columns:85px minmax(180px,270px) minmax(0,1fr)}}
-@media(max-width:700px){.topbar{position:relative;display:block;padding:17px 20px}.brand .wordmark{font-size:24px}nav{display:flex;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:20px;padding-top:15px;font-size:12px}.hero{min-height:auto;padding:95px 20px 95px}.hero h1{font-size:clamp(55px,12vw,77px)!important}.hero-subtitle{font-size:16px!important}.section-head h2{font-size:clamp(44px,10vw,60px)!important}section{padding:65px 20px}.pillar-row{grid-template-columns:1fr;gap:9px;padding:25px 0}.pillar-row h3{font-size:34px!important}.index-grid,.jurisdiction-grid,.crf-enhanced-grid{grid-template-columns:1fr}.diaspora-grid{grid-template-columns:1fr;gap:25px}.diaspora-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mandate-statement{font-size:39px!important}.cta-inner{display:block}.cta-band{padding:68px 20px}.hero-actions{gap:12px}.crf-enhanced{padding:72px 20px}.crf-enhanced h2{font-size:53px!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
-<style id="tbg-framework-banner-branding">
-/* Consistent original TBG crest and editorial hero photography */
-.topbar .brand{display:inline-flex;align-items:center;gap:12px;min-width:0}
-.topbar .tbg-framework-crest{display:block;width:54px;height:54px;object-fit:contain;flex:none}
-.topbar .wordmark{font-family:var(--tbg-serif,'Cormorant Garamond',Georgia,serif)!important;font-size:25px!important;font-weight:600!important;letter-spacing:.005em!important}
-.hero{background:linear-gradient(90deg,rgba(7,17,31,.96) 0%,rgba(7,17,31,.86) 43%,rgba(7,17,31,.48) 100%),url("https://thebucklergroup.com/assets-images/Guyana%20Executive%20Intelligence%20photo.webp") center 48%/cover no-repeat!important}
-.hero::before{border-color:rgba(183,144,75,.22)}
-.hero-inner{max-width:1180px}
-.hero h1{text-shadow:0 3px 22px rgba(0,0,0,.18)}
-@media(max-width:700px){.topbar .tbg-framework-crest{width:44px;height:44px}.topbar .wordmark{font-size:22px!important}.hero{background:linear-gradient(90deg,rgba(7,17,31,.94),rgba(7,17,31,.76)),url("https://thebucklergroup.com/assets-images/Guyana%20Executive%20Intelligence%20photo.webp") center/cover no-repeat!important}}
-</style><meta name="description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Development & Investment Framework | TBG"><meta property="og:description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance.html"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tbg-system.css">
-</head>
+  <title>Caribbean Renaissance™ | Development & Investment Framework | TBG</title><meta name="description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><link rel="canonical" href="https://thebucklergroup.com/caribbean-renaissance.html"><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Development & Investment Framework | TBG"><meta property="og:description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance.html"><meta name="twitter:card" content="summary_large_image">
+
+
+
+
+  
+  
+
+<meta name="description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:type" content="article"><meta property="og:title" content="Caribbean Renaissance™ | Development & Investment Framework | TBG"><meta property="og:description" content="Discover TBG's Caribbean Renaissance™ framework for institutional development, investment readiness, hospitality and regional economic opportunity."><meta property="og:url" content="https://thebucklergroup.com/caribbean-renaissance.html"><meta name="twitter:card" content="summary_large_image">
+
+
+
+<style>@font-face{font-family:'Cormorant Garamond';font-weight:300 700;font-style:italic;src:url(/assets/tbg-type-a.woff2)}@font-face{font-family:'Cormorant Garamond';font-weight:300 700;font-style:normal;src:url(/assets/tbg-type-b.woff2)}@font-face{font-family:'Manrope';font-weight:300 700;font-style:normal;src:url(/assets/tbg-type-c.woff2)}:root{--ink:#07111f;--gold:#b7904b;--cream:#f7f3ea;--line:#b7904b66;--display:'Cormorant Garamond',Georgia,serif;--text:clamp(15px,1.13vw,18px);--pad:clamp(56px,6vw,104px);--gutter:max(6vw,calc((100vw - 1440px)/2));--accent:#80591f;--body:#344355}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:400 var(--text)/1.7 Manrope,Arial,sans-serif}section,header,footer{padding:var(--pad) var(--gutter)}h1,h2,h3,p{margin:0}h1,h2,h3,.wordmark,strong,.crf-enhanced-signature,.mandate-statement{font:500 clamp(40px,4.2vw,70px)/1.06 var(--display);letter-spacing:-.025em;text-wrap:balance}h2{margin:16px 0 26px;max-width:26ch}h3,strong{display:block;font-size:clamp(27px,2.25vw,38px);font-weight:600;line-height:1.12;letter-spacing:-.02em}p{color:var(--body);max-width:72ch;text-wrap:pretty}
+.topbar,footer,.diaspora-section,.cta-band,.hero{background:var(--ink);color:white;--body:#dce1e8;--accent:#e0c18c}
+.topbar,footer,.brand,nav,.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}header.topbar,footer{justify-content:space-between;padding-block:16px;border-bottom:1px solid var(--line)}.brand{gap:12px}.brand img{width:46px;height:auto}.wordmark{font-size:26px}nav,.btn,button{font:600 13px/1.5 Manrope,Arial}a,button{color:inherit;text-decoration:none}a:hover,button:hover{color:#e0c18c}button{background:none;border:0;cursor:pointer;display:none}
+.eyebrow,.crf-enhanced-kicker,.label,.pillar-num,.tag,article span,.architecture-row span{display:block;color:var(--accent);font:700 11px/1.6 Manrope,Arial;letter-spacing:1.7px;text-transform:uppercase}
+.hero{background:linear-gradient(90deg,#07111ff5,#07111fc9 39%,#07111f47 100%),url(/assets-images/Guyana%20Executive%20Intelligence%20photo.webp) center/cover;padding-block:clamp(80px,8vw,146px)}
+h1{font-size:clamp(54px,5.65vw,99px);line-height:1.01;letter-spacing:-.03em;margin:22px 0}h1 em{color:#eed39e}.hero-subtitle{font-size:clamp(16px,1.25vw,19px);max-width:56ch}
+.crf-enhanced,.framework-section,.jurisdiction-section{background:var(--cream)}.crf-enhanced-grid,.diaspora-line,.index-grid,.jurisdiction-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3vw;row-gap:16px;margin-top:40px}.index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,.diaspora-line>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;border-top:1px solid var(--line);padding-top:26px;align-items:start}.diaspora-line>div{grid-row:span 2}.diaspora-line span{color:var(--body)}.crf-enhanced-signature{color:#765421;font-size:clamp(30px,2.6vw,44px);margin-top:46px}
+.mandate-grid,.diaspora-grid{display:grid;grid-template-columns:24% 1fr;gap:4vw}.mandate-statement{font-size:clamp(30px,2.65vw,46px);line-height:1.23;color:var(--ink);text-wrap:pretty}.diaspora-grid{grid-template-columns:42% 1fr}.diaspora-grid h2{margin-bottom:0}
+.section-head{margin-bottom:40px}.pillar-row,.architecture-row{display:grid;grid-template-columns:12% 34% 1fr;gap:3vw;align-items:start;padding:26px 0;border-top:1px solid var(--line)}.architecture-row{grid-template-columns:20% 30% 1fr}.pillar-num,.architecture-row span{padding-top:6px}.pillar-row:last-child,.architecture-row:last-child{border-bottom:1px solid var(--line)}.cta-band{background:linear-gradient(110deg,#07111f,#102135)}.cta-band h2{margin-top:0}.btn{padding:12px 22px;border:1px solid var(--gold)}.primary{color:var(--ink);background:#d6b477}.btn:hover{background:#eed39e;color:var(--ink)}footer{border-top:1px solid var(--line);font-size:13px;justify-content:flex-start;color:#e0c18c}footer div:last-child{margin-left:auto}footer img{width:38px;height:auto}
+@media(max-width:1100px){.crf-enhanced-grid,.jurisdiction-grid,.diaspora-line{grid-template-columns:repeat(2,1fr)}article,.diaspora-line>div{padding-bottom:14px}.topbar{gap:12px}nav{gap:15px}.wordmark{font-size:22px}}
+@media(max-width:960px){button{display:block}nav{display:none;width:100%;padding:16px 0}nav.open{display:flex;flex-direction:column;align-items:flex-start}.index-grid{grid-template-columns:1fr}.pillar-row,.architecture-row{grid-template-columns:30% 1fr;gap:8px 24px}.pillar-row p,.architecture-row p{grid-column:2}.architecture-row span{padding-top:3px}}
+@media(max-width:700px){.wordmark{font-size:clamp(17px,5vw,22px)}.brand img{width:36px}.brand{gap:8px}h1{font-size:clamp(40px,11vw,60px)}.hero{background-color:#07111f50;background-blend-mode:normal,multiply}.crf-enhanced-grid,.jurisdiction-grid,.diaspora-line,.pillar-row,.architecture-row,.mandate-grid,.diaspora-grid{grid-template-columns:1fr;gap:14px}.pillar-row p,.architecture-row p{grid-column:auto}.pillar-num,.architecture-row span{padding:0}.hero-actions{gap:12px}footer{display:grid;gap:10px}footer div:last-child{margin:0}.cta-band h2{font-size:clamp(32px,8.6vw,40px)}}
+
+#diaspora{background:radial-gradient(ellipse at 50% 0%,#152a40 0%,#091524 55%,#07111f 95%);text-align:center}
+#diaspora .eyebrow{display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:2.4px}
+#diaspora .eyebrow:before,#diaspora .eyebrow:after{content:'';width:42px;height:1px;background:#bd995eaa}
+#diaspora h2{margin:22px auto;max-width:none;font-size:clamp(48px,5.3vw,88px);line-height:1.02;letter-spacing:-.036em}
+#diaspora em{color:#efd19b;white-space:nowrap}
+#diaspora .invitation{margin:auto;max-width:43em;text-wrap:balance;color:#d8dfe6;font-size:clamp(16px,1.22vw,19px)}
+#diaspora ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3.8vw,72px);padding:0;list-style:none;text-align:left;margin:clamp(48px,5vw,88px) 0 0}
+#diaspora .numeral{color:#e0bd7a;font:600 12px Manrope;letter-spacing:1.6px;display:flex;align-items:center;gap:16px;font-variant-numeric:tabular-nums}
+#diaspora .numeral:after{content:'';height:1px;background:#c7a66875;flex:1}
+#diaspora h3{font:500 clamp(34px,2.9vw,48px)/1.1 var(--display);margin:18px 0 12px}
+#diaspora li p{color:#d3dbe4;line-height:1.65;text-wrap:pretty}
+@media(max-width:990px){#diaspora ol{grid-template-columns:repeat(2,1fr);gap:36px 6vw}}
+@media(max-width:620px){#diaspora h2{font-size:clamp(36px,10.6vw,55px)}#diaspora em{display:block}#diaspora ol{display:block;margin-top:36px}#diaspora li{display:grid;grid-template-columns:36px 1fr;align-items:baseline;padding:21px 0;border-top:1px solid #c7a66866}#diaspora li:last-child{padding-bottom:0}#diaspora li p{grid-column:2}#diaspora .numeral:after{display:none}#diaspora h3{margin:0 0 7px;font-size:31px}#diaspora .invitation{font-size:15px}}
+
+header.topbar{height:84px;padding-block:0;flex-wrap:nowrap;position:relative;z-index:5;background:#07111f;border-bottom:1px solid #b7904b66}
+.topbar .brand{gap:12px;flex-wrap:nowrap;white-space:nowrap;color:#fff}
+.topbar .wordmark{font:500 26px/1.1 var(--display);letter-spacing:0}
+.topbar nav{gap:clamp(20px,2.1vw,38px);flex-wrap:nowrap}
+.topbar nav a,.topbar button{font:600 13px/1.5 Manrope,Arial;white-space:nowrap}
+.topbar nav a{padding:12px 0;transition:color .18s,background .18s}
+.topbar nav a:last-child{padding:12px 21px;border:1px solid #b7904b;color:#f0d49d}
+.topbar nav a:last-child:hover{color:#07111f;background:#e0c18c}
+.topbar :focus-visible{outline:2px solid #e0c18c;outline-offset:4px}
+@media(max-width:1000px){
+header.topbar{height:74px}.topbar .wordmark{font-size:clamp(17px,5vw,22px)}.topbar .brand{gap:8px}.topbar .brand img{width:38px}
+.topbar button{display:flex;align-items:center;gap:9px;padding:12px 0}
+.topbar button i{display:block;width:18px;height:8px;border-block:1px solid #e0c18c}
+.topbar nav{display:none;position:absolute;top:100%;left:0;right:0;background:#07111f;padding:8px var(--gutter) 24px;gap:0;align-items:stretch;flex-direction:column;border-bottom:1px solid #b7904b66}
+.topbar nav.open{display:flex}.topbar nav a:not(:last-child){border-top:1px solid #b7904b44;padding:14px 0}.topbar nav a:last-child{text-align:center;margin-top:10px}}
+</style><style>footer.tbg-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;padding:28px max(6vw,calc((100vw - 1440px)/2));background:#07111f;color:#ccd4df;border-top:1px solid #b7904b66;text-align:left;font:500 12px/1.65 Manrope,Arial;letter-spacing:0}
+footer.tbg-end a{font:500 24px/1.15 "Cormorant Garamond",Georgia;color:white;text-decoration:none}
+footer.tbg-end div,footer.tbg-end div:last-child{margin:0}
+footer.tbg-end .endnote,footer.tbg-end button{color:#e4c894;font:500 12px/1.65 Manrope,Arial}
+@media(max-width:760px){footer.tbg-end{flex-direction:column;align-items:flex-start;gap:12px}}
+#mandate{background:#fffaf1;padding-block:clamp(32px,3.4vw,60px);border-block:1px solid #c3a06266}
+#mandate .mandate-grid{grid-template-columns:17% 1fr;gap:4vw;align-items:start}
+#mandate .label{color:#744d16;padding-top:8px}
+#mandate .mandate-statement{font:500 clamp(26px,2.22vw,38px)/1.24 "Cormorant Garamond",Georgia;letter-spacing:-.012em;color:#07111f;max-width:61ch;margin:0;text-wrap:pretty}
+@media(max-width:700px){#mandate .mandate-grid{grid-template-columns:1fr;gap:14px}#mandate .label{padding:0}}
+#about img.portrait{display:block;min-height:0;height:auto;width:100%;aspect-ratio:20/21;max-height:none;object-fit:cover;object-position:50% 19%;align-self:center}
+#reader .reportend{border-top:1px solid #bc9753;margin-top:40px;padding-top:20px;color:#48525d;font:500 12px/1.65 Manrope,Arial}
+</style></head>
 
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="The Buckler Group home">
-      <img class="tbg-framework-crest" src="https://thebucklergroup.com/assets-images/tbg-logo-new.png" alt="The Buckler Group original crest" width="54" height="54" decoding="async" /><span class="wordmark">The Buckler Group</span>
+    <a aria-label='The Buckler Group home' class='brand' href='https://thebucklergroup.com/'>
+      <img class="tbg-framework-crest" src="/assets/tbg-gold-crest.png" alt="The Buckler Group original crest" width="54" height="54" decoding="async" /><span class="wordmark">The Buckler Group</span>
     </a>
-    <nav>
-      <a href="index.html">Main Site</a>
+    <button aria-controls="links" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('links').classList.toggle('open'))">Menu <i aria-hidden="true"></i></button><nav aria-label="Framework navigation" id="links" onclick="this.classList.remove('open');this.previousElementSibling.setAttribute('aria-expanded','false')">
+      <a href='https://thebucklergroup.com/'>Home</a>
       <a href="#mandate">Mandate</a>
       <a href="#diaspora">Diaspora Return</a>
       <a href="#framework">Framework</a>
-      <a href="/charter-membership">EXODUS™</a>
+      <a href="https://thebucklergroup.com/charter-membership">EXODUS™ &nbsp;<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
     </nav>
   </header>
 
@@ -679,7 +91,7 @@ section{padding:clamp(72px,8vw,112px) 5vw}
     <section class="hero">
       <div class="hero-inner">
         <div class="eyebrow">The Caribbean Renaissance™ Framework</div>
-        <h1>Many Islands.<br>One Civilization.</h1>
+        <h1>Many Islands.<br><em>One Civilization.</em></h1>
         <p class="hero-subtitle">
           A people-centered vision for shared prosperity—rooted in Caribbean hospitality, culture, skills, and resilience, and open to partners and investment from around the world.
         </p>
@@ -705,39 +117,17 @@ section{padding:clamp(72px,8vw,112px) 5vw}
       <div class="section-inner">
         <div class="mandate-grid">
           <div class="label">Mandate</div>
-          <p class="mandate-statement">
-            The Caribbean Renaissance™ exists to organize the conditions under which
-            Caribbean opportunity can compound: clearer policy, stronger institutions,
-            disciplined entitlement pathways, investable projects, coordinated leadership,
-            and productive diaspora participation.
-          </p>
+          <p class="mandate-statement">The Caribbean Renaissance™ brings governments, local enterprise and the diaspora together to prepare land for development, attract investment and build lasting local ownership.</p>
         </div>
       </div>
     </section>
 
-    <section class="diaspora-section" id="diaspora">
-      <div class="section-inner">
-        <div class="diaspora-grid">
-          <div>
-            <div class="eyebrow">Diaspora Return</div>
-            <h2>From travel to participation.</h2>
-          </div>
-          <p class="diaspora-copy">
-            The diaspora is not merely a visitor segment. It is a long-horizon economic,
-            cultural, intellectual, and institutional asset. When coordinated, diaspora travel
-            can convert into investment, enterprise formation, real estate activity,
-            knowledge transfer, philanthropy, and national participation.
-          </p>
-
-          <div class="diaspora-line">
-            <div><strong>Travel</strong><span>Recurring destination engagement</span></div>
-            <div><strong>Capital</strong><span>Investment, enterprise, real estate, remittances</span></div>
-            <div><strong>Talent</strong><span>Knowledge transfer and leadership networks</span></div>
-            <div><strong>Legacy</strong><span>Institutional stewardship across generations</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="diaspora-section" id="diaspora" aria-labelledby="return-title">
+<div class="eyebrow">Diaspora Return</div>
+<h2 id="return-title">From travel <em>to participation.</em></h2>
+<p class="invitation">For Caribbean families abroad, a visit home can begin a longer conversation about land, ownership and the next generation.</p>
+<ol><li><div class="numeral" aria-hidden="true">01</div><h3>Travel</h3><p>Return to the places you know. Meet the people shaping what comes next.</p></li><li><div class="numeral" aria-hidden="true">02</div><h3>Capital</h3><p>Invest alongside local partners in Caribbean property and enterprise.</p></li><li><div class="numeral" aria-hidden="true">03</div><h3>Talent</h3><p>Share professional expertise with local teams and emerging leaders.</p></li><li><div class="numeral" aria-hidden="true">04</div><h3>Legacy</h3><p>Give the next generation a voice in the future of family land.</p></li></ol>
+</section>
 
     <section class="framework-section" id="framework">
       <div class="section-inner">
@@ -850,16 +240,20 @@ section{padding:clamp(72px,8vw,112px) 5vw}
       <div class="cta-inner">
         <h2>Participate in the Caribbean Renaissance™ through EXODUS™.</h2>
         <div class="hero-actions">
-          <a href="/charter-membership" class="btn primary">Request Participation</a>
-          <a href="index.html" class="btn secondary">Return to TBG</a>
+          <a href="https://thebucklergroup.com/charter-membership" class="btn primary">Request Participation</a>
+          <a class='btn secondary' href='https://thebucklergroup.com/'>Return to TBG</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a href="/" aria-label="The Buckler Group homepage" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle;margin:0 12px 0 0"><img src="/assets-images/tbg-logo-new.png" alt="The Buckler Group crest" width="58" height="58" style="display:block;width:58px;height:58px;object-fit:contain" loading="lazy"></a><div>© 2026 The Buckler Group. All rights reserved.</div>
-    <div>Caribbean Renaissance™ Framework · Powered by EXODUS™</div>
-  </footer>
-</body>
+  <footer class="tbg-end"><a href="/" aria-label="The Buckler Group home">The Buckler Group</a><div>© <span data-tbg-year>2026</span> The Buckler Group, Inc. All rights reserved.</div><span class="endnote">Caribbean Renaissance™ · Powered by EXODUS™</span></footer>
+<script>
+const bar=document.querySelector('.topbar'),toggle=bar.querySelector('button'),linksNav=bar.querySelector('nav');
+function collapse(){linksNav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&linksNav.classList.contains('open')){collapse();toggle.focus()}});
+document.addEventListener('click',e=>{if(!bar.contains(e.target))collapse()});
+document.addEventListener('focusin',e=>{if(!bar.contains(e.target))collapse()});
+matchMedia('(max-width:1000px)').addEventListener('change',collapse);
+</script><script>document.querySelectorAll('[data-tbg-year]').forEach(el=>el.textContent=new Date().getFullYear())</script></body>
 </html>

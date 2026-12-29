@@ -450,7 +450,7 @@
                 <select id="jurisdiction" name="jurisdiction" required>
                   <option value="" selected disabled>Select jurisdiction</option>
                   <option>Guyana</option>
-                  <option>Barbados</option>
+                  <option>Barbados</option><option>Belize</option>
                   <option>The Bahamas</option>
                   <option>Grenada</option>
                   <option>Trinidad &amp; Tobago</option>
@@ -515,5 +515,20 @@
       <span>New York | Caribbean</span>
     </div>
   </footer>
-</body>
+<script>
+if(location.hash==='#brief'){
+ try{
+ const item=JSON.parse(sessionStorage.getItem('tbg-handoff'))
+ sessionStorage.removeItem('tbg-handoff')
+ if(item && Date.now()-item.time<600000 && Array.isArray(item.values)){
+ const [interest,market,role,stage,timing,decision]=item.values
+ const place=document.getElementById('jurisdiction')
+ place.value=Array.from(place.options).find(o=>o.value.toLowerCase()===market.trim().toLowerCase())?.value||'Other'
+ document.getElementById('interest').value='Strategic Advisory'
+ document.getElementById('inquiry').value=[interest,market,role,stage,timing,decision].join('\n')
+ document.getElementById('name').focus()
+ }
+ }catch(e){}
+}
+</script></body>
 </html>
